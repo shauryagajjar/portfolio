@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
-import { ArrowRight, ChevronDown } from "lucide-react";
+import { ArrowRight, ChevronDown, Sparkles } from "lucide-react";
 import AnimatedText from "@/components/ui/AnimatedText";
 import SectionReveal from "@/components/ui/SectionReveal";
 import ProjectCard from "@/components/ProjectCard";
@@ -34,51 +34,53 @@ const Index = () => {
       <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
         {/* Background effects */}
         <div className="absolute inset-0 bg-hero-glow" />
-        <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-primary/5 rounded-full blur-3xl animate-pulse" />
-        <div className="absolute bottom-1/4 right-1/4 w-80 h-80 bg-accent/5 rounded-full blur-3xl animate-pulse" style={{ animationDelay: "1s" }} />
+        <div className="absolute top-20 left-1/4 w-[500px] h-[500px] bg-primary/5 rounded-full blur-[100px]" />
+        <div className="absolute bottom-20 right-1/4 w-[400px] h-[400px] bg-accent/5 rounded-full blur-[100px]" />
         
-        {/* Grid pattern */}
-        <div className="absolute inset-0 opacity-[0.02]" style={{
-          backgroundImage: `linear-gradient(hsl(var(--foreground)) 1px, transparent 1px),
-                           linear-gradient(90deg, hsl(var(--foreground)) 1px, transparent 1px)`,
-          backgroundSize: '60px 60px'
-        }} />
+        {/* Subtle dot pattern */}
+        <div 
+          className="absolute inset-0 opacity-[0.4]" 
+          style={{
+            backgroundImage: `radial-gradient(hsl(var(--muted-foreground) / 0.15) 1px, transparent 1px)`,
+            backgroundSize: '24px 24px'
+          }} 
+        />
 
-        <div className="relative z-10 text-center px-6 max-w-5xl mx-auto pt-24">
+        <div className="relative z-10 text-center px-6 max-w-4xl mx-auto pt-24">
           <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.5 }}
-            className="mb-6"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+            className="mb-8"
           >
-            <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/20 text-primary text-sm font-medium">
-              <span className="w-2 h-2 bg-primary rounded-full animate-pulse" />
+            <span className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-primary/10 border border-primary/20 text-primary text-sm font-medium">
+              <Sparkles size={16} className="animate-pulse" />
               Student · Builder · Developer
             </span>
           </motion.div>
 
           <motion.h1
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-            className="font-display text-4xl sm:text-5xl md:text-7xl font-bold text-foreground mb-6 leading-tight"
+            transition={{ duration: 0.7, delay: 0.1 }}
+            className="font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-foreground mb-8 leading-[1.1] tracking-tight"
           >
             Hi, I'm{" "}
             <span className="text-gradient">Shaurya Gajjar</span>
           </motion.h1>
 
-          <div className="text-xl sm:text-2xl md:text-3xl font-display font-medium text-foreground/90 mb-6 leading-relaxed">
+          <div className="text-xl sm:text-2xl md:text-3xl font-display font-medium text-foreground/80 mb-8 leading-relaxed">
             <AnimatedText
               text="I build practical tech products that turn ideas into real-world solutions."
-              delay={0.3}
+              delay={0.4}
             />
           </div>
 
           <motion.p
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.8 }}
-            className="text-lg text-muted-foreground max-w-2xl mx-auto mb-10"
+            transition={{ duration: 0.6, delay: 1 }}
+            className="text-lg text-muted-foreground max-w-2xl mx-auto mb-12"
           >
             Student developer building real projects across web development, AI concepts, and robotics.
           </motion.p>
@@ -86,19 +88,19 @@ const Index = () => {
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 1 }}
+            transition={{ duration: 0.6, delay: 1.2 }}
             className="flex flex-col sm:flex-row items-center justify-center gap-4"
           >
             <Link
               to="/projects"
-              className="group inline-flex items-center gap-2 px-8 py-4 rounded-xl bg-primary text-primary-foreground font-medium hover:bg-primary/90 transition-all duration-300 hover:shadow-[0_0_30px_-5px_hsl(var(--primary)/0.5)]"
+              className="group inline-flex items-center gap-2 px-8 py-4 rounded-2xl btn-primary font-semibold text-base"
             >
               View Projects
-              <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
+              <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform duration-300" />
             </Link>
             <Link
               to="/contact"
-              className="inline-flex items-center gap-2 px-8 py-4 rounded-xl bg-secondary text-secondary-foreground font-medium border border-border hover:bg-secondary/80 hover:border-primary/30 transition-all duration-300"
+              className="inline-flex items-center gap-2 px-8 py-4 rounded-2xl bg-secondary text-foreground font-semibold border border-border hover:border-primary/30 hover:bg-secondary/80 transition-all duration-300"
             >
               Contact Me
             </Link>
@@ -109,27 +111,27 @@ const Index = () => {
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ delay: 1.5 }}
+          transition={{ delay: 1.8 }}
           className="absolute bottom-10 left-1/2 -translate-x-1/2"
         >
           <motion.div
-            animate={{ y: [0, 10, 0] }}
-            transition={{ duration: 2, repeat: Infinity }}
+            animate={{ y: [0, 8, 0] }}
+            transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
             className="flex flex-col items-center gap-2 text-muted-foreground"
           >
-            <span className="text-xs uppercase tracking-widest">Scroll</span>
+            <span className="text-xs font-medium uppercase tracking-widest">Scroll</span>
             <ChevronDown size={20} />
           </motion.div>
         </motion.div>
       </section>
 
       {/* Featured Projects Section */}
-      <section className="section-padding">
-        <div className="max-w-7xl mx-auto">
+      <section className="section-padding bg-gradient-to-b from-background to-secondary/30">
+        <div className="max-w-6xl mx-auto">
           <SectionReveal>
-            <div className="flex items-end justify-between mb-12">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-14">
               <div>
-                <span className="text-primary text-sm font-medium uppercase tracking-widest mb-2 block">
+                <span className="text-primary text-sm font-semibold uppercase tracking-widest mb-3 block">
                   Featured Work
                 </span>
                 <h2 className="font-display text-3xl md:text-4xl font-bold text-foreground">
@@ -138,9 +140,9 @@ const Index = () => {
               </div>
               <Link
                 to="/projects"
-                className="hidden md:inline-flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors"
+                className="hidden md:inline-flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors duration-300 font-medium"
               >
-                View all
+                View all projects
                 <ArrowRight size={16} />
               </Link>
             </div>
@@ -160,10 +162,10 @@ const Index = () => {
           </div>
 
           <SectionReveal delay={0.3}>
-            <div className="mt-10 text-center md:hidden">
+            <div className="mt-12 text-center md:hidden">
               <Link
                 to="/projects"
-                className="inline-flex items-center gap-2 text-primary font-medium"
+                className="inline-flex items-center gap-2 text-primary font-semibold"
               >
                 View all projects
                 <ArrowRight size={16} />
@@ -177,19 +179,19 @@ const Index = () => {
       <section className="section-padding">
         <div className="max-w-4xl mx-auto">
           <SectionReveal>
-            <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-primary/10 via-secondary to-accent/10 border border-border/50 p-8 md:p-12 text-center">
-              <div className="absolute top-0 left-1/2 -translate-x-1/2 w-96 h-48 bg-primary/20 rounded-full blur-3xl" />
+            <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-primary/5 via-background to-accent/5 border border-border p-10 md:p-14 text-center">
+              <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[500px] h-[200px] bg-primary/10 rounded-full blur-[80px]" />
               
               <div className="relative z-10">
-                <h2 className="font-display text-2xl md:text-3xl font-bold text-foreground mb-4">
+                <h2 className="font-display text-2xl md:text-4xl font-bold text-foreground mb-5">
                   Let's Build Something Together
                 </h2>
-                <p className="text-muted-foreground mb-8 max-w-lg mx-auto">
+                <p className="text-muted-foreground mb-10 max-w-lg mx-auto text-lg">
                   I'm always open to discussing new projects, creative ideas, or opportunities to be part of your vision.
                 </p>
                 <Link
                   to="/contact"
-                  className="inline-flex items-center gap-2 px-8 py-4 rounded-xl bg-primary text-primary-foreground font-medium hover:bg-primary/90 transition-all duration-300"
+                  className="inline-flex items-center gap-2 px-8 py-4 rounded-2xl btn-primary font-semibold"
                 >
                   Get in Touch
                   <ArrowRight size={18} />
