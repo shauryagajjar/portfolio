@@ -1,0 +1,243 @@
+import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { X, ExternalLink, ArrowLeft } from "lucide-react";
+import ProjectCard from "@/components/ProjectCard";
+import SectionReveal from "@/components/ui/SectionReveal";
+import PageTransition from "@/components/layout/PageTransition";
+
+interface Project {
+  id: string;
+  title: string;
+  type: string;
+  description: string;
+  longDescription: string;
+  problem: string;
+  solution: string;
+  techStack: string[];
+  learned: string;
+  tags: string[];
+  link?: string;
+}
+
+const projects: Project[] = [
+  {
+    id: "budget-buddy",
+    title: "Budget Buddy",
+    type: "Web Application",
+    description: "A student-focused budgeting platform with interactive tools for financial literacy and money management.",
+    longDescription: "Budget Buddy is a comprehensive web application designed specifically for students to understand and manage their finances. It features interactive tools, notes, and simulations that make learning about money management engaging and practical.",
+    problem: "Many students struggle with basic financial literacy and have no practical tools to learn money management in an engaging way.",
+    solution: "Created an interactive budgeting platform with student-centric design, featuring simulations, note-taking, and visual tools that make financial concepts accessible.",
+    techStack: ["React", "TypeScript", "Tailwind CSS"],
+    learned: "Gained deep understanding of user-centric design principles and the importance of making complex topics accessible through good UX.",
+    tags: ["Web App", "Finance", "Education"],
+    link: "#",
+  },
+  {
+    id: "crypto-basics",
+    title: "Crypto Basics",
+    type: "Educational Web Project",
+    description: "Beginner-friendly platform explaining cryptocurrency and blockchain in simple, structured language.",
+    longDescription: "An educational platform that breaks down complex cryptocurrency and blockchain concepts into digestible, beginner-friendly content. The focus is on clarity and structured learning paths.",
+    problem: "Cryptocurrency concepts are often explained with too much jargon, making it inaccessible for beginners.",
+    solution: "Built an education-first platform that explains complex ideas in simple language with clear content organization and visual aids.",
+    techStack: ["HTML", "CSS", "JavaScript"],
+    learned: "Learned how to simplify complex technical topics and organize content for optimal learning progression.",
+    tags: ["Education", "Crypto", "Web"],
+    link: "#",
+  },
+  {
+    id: "managing-waste",
+    title: "Managing Waste",
+    type: "Educational Website",
+    description: "A school project website focused on waste management, sustainability, and environmental practices.",
+    longDescription: "A comprehensive educational website created as a school project, focusing on waste management awareness, sustainability practices, and responsible environmental behavior.",
+    problem: "Lack of accessible, student-friendly resources about waste management and environmental responsibility.",
+    solution: "Created a research-based educational website with purpose-driven design that makes environmental awareness engaging for students.",
+    techStack: ["HTML", "CSS", "JavaScript"],
+    learned: "Understood the importance of research-backed content and how design can drive awareness for important causes.",
+    tags: ["School Project", "Environment", "Education"],
+    link: "https://managingwaste.vercel.app",
+  },
+];
+
+const labProjects = [
+  { title: "Raspberry Pi Experiments", description: "Hardware projects and IoT experiments" },
+  { title: "Python Scripts", description: "Automation and utility tools" },
+  { title: "UI/UX Mockups", description: "Design explorations and prototypes" },
+];
+
+const Projects = () => {
+  const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+
+  return (
+    <PageTransition>
+      <div className="pt-32 pb-20">
+        {/* Hero Section */}
+        <section className="section-padding pt-0">
+          <div className="max-w-4xl mx-auto">
+            <SectionReveal>
+              <span className="text-primary text-sm font-medium uppercase tracking-widest mb-4 block">
+                My Work
+              </span>
+              <h1 className="font-display text-4xl md:text-5xl lg:text-6xl font-bold text-foreground mb-6 leading-tight">
+                Projects that demonstrate{" "}
+                <span className="text-gradient">learning through building</span>
+              </h1>
+              <p className="text-lg text-muted-foreground max-w-2xl">
+                Each project represents a step in my journey — from solving real problems to exploring new technologies.
+              </p>
+            </SectionReveal>
+          </div>
+        </section>
+
+        {/* Main Projects */}
+        <section className="section-padding pt-0">
+          <div className="max-w-7xl mx-auto">
+            <SectionReveal>
+              <h2 className="font-display text-2xl font-bold text-foreground mb-8">
+                Featured Projects
+              </h2>
+            </SectionReveal>
+
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {projects.map((project, index) => (
+                <ProjectCard
+                  key={project.id}
+                  title={project.title}
+                  description={project.description}
+                  tags={project.tags}
+                  link={project.link}
+                  index={index}
+                  onClick={() => setSelectedProject(project)}
+                />
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Labs Section */}
+        <section className="section-padding">
+          <div className="max-w-7xl mx-auto">
+            <SectionReveal>
+              <h2 className="font-display text-2xl font-bold text-foreground mb-4">
+                Labs & Experiments
+              </h2>
+              <p className="text-muted-foreground mb-8">
+                Early builds and explorations that show my curiosity and continuous learning.
+              </p>
+            </SectionReveal>
+
+            <div className="grid md:grid-cols-3 gap-4">
+              {labProjects.map((project, index) => (
+                <motion.div
+                  key={project.title}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: index * 0.1 }}
+                  className="p-6 rounded-xl bg-secondary/50 border border-border/50 hover:border-primary/30 transition-colors"
+                >
+                  <h3 className="font-display font-semibold text-foreground mb-2">
+                    {project.title}
+                  </h3>
+                  <p className="text-sm text-muted-foreground">
+                    {project.description}
+                  </p>
+                </motion.div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Project Detail Modal */}
+        <AnimatePresence>
+          {selectedProject && (
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-background/80 backdrop-blur-sm"
+              onClick={() => setSelectedProject(null)}
+            >
+              <motion.div
+                initial={{ opacity: 0, scale: 0.95, y: 20 }}
+                animate={{ opacity: 1, scale: 1, y: 0 }}
+                exit={{ opacity: 0, scale: 0.95, y: 20 }}
+                transition={{ duration: 0.3 }}
+                className="relative w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-2xl bg-card border border-border p-6 md:p-8"
+                onClick={(e) => e.stopPropagation()}
+              >
+                <button
+                  onClick={() => setSelectedProject(null)}
+                  className="absolute top-4 right-4 p-2 text-muted-foreground hover:text-foreground transition-colors"
+                >
+                  <X size={24} />
+                </button>
+
+                <div className="mb-6">
+                  <span className="text-primary text-sm font-medium mb-2 block">
+                    {selectedProject.type}
+                  </span>
+                  <h2 className="font-display text-2xl md:text-3xl font-bold text-foreground mb-4">
+                    {selectedProject.title}
+                  </h2>
+                  <p className="text-muted-foreground">
+                    {selectedProject.longDescription}
+                  </p>
+                </div>
+
+                <div className="space-y-6">
+                  <div>
+                    <h3 className="font-display font-semibold text-foreground mb-2">Problem</h3>
+                    <p className="text-muted-foreground">{selectedProject.problem}</p>
+                  </div>
+
+                  <div>
+                    <h3 className="font-display font-semibold text-foreground mb-2">Solution</h3>
+                    <p className="text-muted-foreground">{selectedProject.solution}</p>
+                  </div>
+
+                  <div>
+                    <h3 className="font-display font-semibold text-foreground mb-2">Tech Stack</h3>
+                    <div className="flex flex-wrap gap-2">
+                      {selectedProject.techStack.map((tech) => (
+                        <span
+                          key={tech}
+                          className="px-3 py-1 text-sm rounded-full bg-primary/10 text-primary border border-primary/20"
+                        >
+                          {tech}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div>
+                    <h3 className="font-display font-semibold text-foreground mb-2">What I Learned</h3>
+                    <p className="text-muted-foreground">{selectedProject.learned}</p>
+                  </div>
+                </div>
+
+                {selectedProject.link && selectedProject.link !== "#" && (
+                  <div className="mt-8 pt-6 border-t border-border">
+                    <a
+                      href={selectedProject.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 text-primary hover:underline"
+                    >
+                      View Live Project
+                      <ExternalLink size={16} />
+                    </a>
+                  </div>
+                )}
+              </motion.div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </div>
+    </PageTransition>
+  );
+};
+
+export default Projects;
