@@ -19,7 +19,6 @@ const Contact = () => {
     e.preventDefault();
     setIsSubmitting(true);
 
-    // Simulate form submission
     await new Promise((resolve) => setTimeout(resolve, 1000));
 
     setIsSubmitting(false);
@@ -47,10 +46,10 @@ const Contact = () => {
         <section className="section-padding pt-0">
           <div className="max-w-4xl mx-auto text-center">
             <SectionReveal>
-              <span className="text-primary text-sm font-medium uppercase tracking-widest mb-4 block">
+              <span className="text-primary text-sm font-semibold uppercase tracking-widest mb-4 block">
                 Contact
               </span>
-              <h1 className="font-display text-4xl md:text-5xl lg:text-6xl font-bold text-foreground mb-6 leading-tight">
+              <h1 className="font-display text-4xl md:text-5xl lg:text-6xl font-bold text-foreground mb-6 leading-[1.1] tracking-tight">
                 Let's <span className="text-gradient">connect</span>
               </h1>
               <p className="text-lg text-muted-foreground max-w-xl mx-auto">
@@ -65,8 +64,8 @@ const Contact = () => {
             <div className="grid lg:grid-cols-2 gap-12">
               {/* Contact Form */}
               <SectionReveal>
-                <div className="rounded-2xl bg-gradient-to-br from-secondary/60 to-card border border-border/50 p-8">
-                  <h2 className="font-display text-xl font-semibold text-foreground mb-6">
+                <div className="rounded-2xl bg-card border border-border p-8">
+                  <h2 className="font-display text-xl font-semibold text-foreground mb-8">
                     Send a Message
                   </h2>
 
@@ -83,7 +82,7 @@ const Contact = () => {
                         value={formData.name}
                         onChange={handleChange}
                         required
-                        className="w-full px-4 py-3 rounded-xl bg-background border border-border focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all text-foreground placeholder:text-muted-foreground"
+                        className="w-full px-4 py-3.5 rounded-xl bg-secondary/50 border border-border focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all duration-300 text-foreground placeholder:text-muted-foreground"
                         placeholder="Your name"
                       />
                     </div>
@@ -100,7 +99,7 @@ const Contact = () => {
                         value={formData.email}
                         onChange={handleChange}
                         required
-                        className="w-full px-4 py-3 rounded-xl bg-background border border-border focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all text-foreground placeholder:text-muted-foreground"
+                        className="w-full px-4 py-3.5 rounded-xl bg-secondary/50 border border-border focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all duration-300 text-foreground placeholder:text-muted-foreground"
                         placeholder="your@email.com"
                       />
                     </div>
@@ -117,17 +116,17 @@ const Contact = () => {
                         onChange={handleChange}
                         required
                         rows={5}
-                        className="w-full px-4 py-3 rounded-xl bg-background border border-border focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all text-foreground placeholder:text-muted-foreground resize-none"
+                        className="w-full px-4 py-3.5 rounded-xl bg-secondary/50 border border-border focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all duration-300 text-foreground placeholder:text-muted-foreground resize-none"
                         placeholder="Your message..."
                       />
                     </div>
 
                     <motion.button
-                      whileHover={{ scale: 1.02 }}
+                      whileHover={{ scale: 1.02, y: -2 }}
                       whileTap={{ scale: 0.98 }}
                       type="submit"
                       disabled={isSubmitting}
-                      className="w-full py-4 rounded-xl bg-primary text-primary-foreground font-medium flex items-center justify-center gap-2 hover:bg-primary/90 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                      className="w-full py-4 rounded-xl btn-primary font-semibold flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
                     >
                       {isSubmitting ? (
                         <span>Sending...</span>
@@ -173,11 +172,11 @@ const Contact = () => {
                         initial={{ opacity: 0, x: -20 }}
                         whileInView={{ opacity: 1, x: 0 }}
                         viewport={{ once: true }}
-                        transition={{ delay: index * 0.1 }}
+                        transition={{ delay: index * 0.1, duration: 0.5 }}
                         whileHover={{ x: 5 }}
-                        className="flex items-center gap-4 p-4 rounded-xl bg-secondary/50 border border-border/50 hover:border-primary/30 transition-all group"
+                        className="flex items-center gap-4 p-5 rounded-2xl bg-card border border-border hover:border-primary/40 hover:shadow-lg transition-all duration-500 group"
                       >
-                        <div className="p-3 rounded-xl bg-primary/10 text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-colors">
+                        <div className="p-3 rounded-xl bg-primary/10 text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-all duration-300">
                           <link.icon size={24} />
                         </div>
                         <div>
@@ -193,7 +192,7 @@ const Contact = () => {
                   </div>
 
                   {/* Availability */}
-                  <div className="p-6 rounded-xl bg-gradient-to-br from-primary/10 to-accent/10 border border-primary/20">
+                  <div className="p-6 rounded-2xl bg-gradient-to-br from-primary/5 to-accent/5 border border-primary/20">
                     <div className="flex items-center gap-3 mb-3">
                       <span className="w-3 h-3 bg-green-500 rounded-full animate-pulse" />
                       <span className="font-display font-semibold text-foreground">

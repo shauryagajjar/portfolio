@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Globe, Cpu, Brain, FileCode, Terminal } from "lucide-react";
+import { Globe, Cpu, Brain } from "lucide-react";
 import SkillCard from "@/components/SkillCard";
 import SectionReveal from "@/components/ui/SectionReveal";
 import PageTransition from "@/components/layout/PageTransition";
@@ -41,10 +41,10 @@ const Skills = () => {
         <section className="section-padding pt-0">
           <div className="max-w-4xl mx-auto">
             <SectionReveal>
-              <span className="text-primary text-sm font-medium uppercase tracking-widest mb-4 block">
+              <span className="text-primary text-sm font-semibold uppercase tracking-widest mb-4 block">
                 Skills
               </span>
-              <h1 className="font-display text-4xl md:text-5xl lg:text-6xl font-bold text-foreground mb-6 leading-tight">
+              <h1 className="font-display text-4xl md:text-5xl lg:text-6xl font-bold text-foreground mb-6 leading-[1.1] tracking-tight">
                 Technical areas I'm{" "}
                 <span className="text-gradient">exploring & building</span>
               </h1>
@@ -57,9 +57,9 @@ const Skills = () => {
 
         {/* Core Domains */}
         <section className="section-padding pt-0">
-          <div className="max-w-7xl mx-auto">
+          <div className="max-w-6xl mx-auto">
             <SectionReveal>
-              <h2 className="font-display text-2xl font-bold text-foreground mb-8">
+              <h2 className="font-display text-2xl font-bold text-foreground mb-10">
                 Core Domains
               </h2>
             </SectionReveal>
@@ -79,10 +79,10 @@ const Skills = () => {
         </section>
 
         {/* Languages & Tools */}
-        <section className="section-padding">
-          <div className="max-w-7xl mx-auto">
+        <section className="section-padding bg-gradient-to-b from-background to-secondary/30">
+          <div className="max-w-6xl mx-auto">
             <SectionReveal>
-              <h2 className="font-display text-2xl font-bold text-foreground mb-8">
+              <h2 className="font-display text-2xl font-bold text-foreground mb-10">
                 Languages & Tools
               </h2>
             </SectionReveal>
@@ -94,16 +94,16 @@ const Skills = () => {
                   initial={{ opacity: 0, scale: 0.9 }}
                   whileInView={{ opacity: 1, scale: 1 }}
                   viewport={{ once: true }}
-                  transition={{ duration: 0.3, delay: index * 0.05 }}
-                  whileHover={{ scale: 1.05, y: -5 }}
-                  className="group relative overflow-hidden p-6 rounded-xl bg-gradient-to-br from-secondary/60 to-card border border-border/50 hover:border-primary/30 transition-all duration-300 text-center"
+                  transition={{ duration: 0.4, delay: index * 0.05, ease: [0.16, 1, 0.3, 1] }}
+                  whileHover={{ scale: 1.03, y: -4 }}
+                  className="group relative overflow-hidden p-6 rounded-2xl bg-card border border-border hover:border-primary/40 hover:shadow-lg transition-all duration-500 text-center"
                 >
-                  <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-accent/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                  <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-accent/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
                   <div className="relative z-10">
                     <h3 className="font-display font-semibold text-foreground mb-1">
                       {skill.name}
                     </h3>
-                    <span className="text-xs text-muted-foreground">
+                    <span className="text-xs text-muted-foreground font-medium">
                       {skill.level}
                     </span>
                   </div>
@@ -117,14 +117,14 @@ const Skills = () => {
         <section className="section-padding">
           <div className="max-w-4xl mx-auto">
             <SectionReveal>
-              <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-primary/5 via-secondary to-accent/5 border border-border/50 p-8 md:p-12">
-                <div className="absolute top-0 right-0 w-64 h-64 bg-primary/10 rounded-full blur-3xl" />
+              <div className="relative overflow-hidden rounded-3xl bg-card border border-border p-10 md:p-14">
+                <div className="absolute top-0 right-0 w-64 h-64 bg-primary/5 rounded-full blur-[80px]" />
                 
                 <div className="relative z-10">
                   <h2 className="font-display text-2xl md:text-3xl font-bold text-foreground mb-6">
                     Always Learning
                   </h2>
-                  <p className="text-muted-foreground leading-relaxed mb-6">
+                  <p className="text-muted-foreground leading-relaxed mb-8 text-lg">
                     Technology evolves rapidly, and so do I. I'm currently deepening my knowledge in:
                   </p>
                   <div className="flex flex-wrap gap-3">
@@ -134,8 +134,8 @@ const Skills = () => {
                         initial={{ opacity: 0, y: 10 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
-                        transition={{ delay: index * 0.1 }}
-                        className="px-4 py-2 rounded-full bg-primary/10 text-primary border border-primary/20 text-sm font-medium"
+                        transition={{ delay: index * 0.1, duration: 0.4 }}
+                        className="px-5 py-2.5 rounded-xl bg-primary/10 text-primary border border-primary/20 text-sm font-semibold"
                       >
                         {topic}
                       </motion.span>
