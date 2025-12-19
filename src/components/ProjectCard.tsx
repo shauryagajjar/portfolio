@@ -16,15 +16,15 @@ const ProjectCard = ({ title, description, tags, link, onClick, index }: Project
     <motion.div
       initial={{ opacity: 0, y: 40 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-50px" }}
-      transition={{ duration: 0.6, delay: index * 0.1, ease: [0.16, 1, 0.3, 1] }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.5, delay: index * 0.1 }}
     >
       <TiltCard>
         <div
           onClick={onClick}
-          className="group relative overflow-hidden rounded-2xl bg-card border border-border p-6 cursor-pointer transition-all duration-500 hover:border-primary/40 hover:shadow-lg"
+          className="group relative overflow-hidden rounded-2xl bg-gradient-to-br from-secondary/80 to-card border border-border/50 p-6 cursor-pointer transition-all duration-500 hover:border-primary/30 hover:shadow-[0_0_40px_-15px_hsl(var(--primary)/0.3)]"
         >
-          {/* Gradient overlay on hover */}
+          {/* Gradient overlay */}
           <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-accent/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
           
           <div className="relative z-10">
@@ -38,7 +38,7 @@ const ProjectCard = ({ title, description, tags, link, onClick, index }: Project
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={(e) => e.stopPropagation()}
-                  className="p-2 rounded-lg text-muted-foreground hover:text-primary hover:bg-primary/10 transition-all duration-300"
+                  className="p-2 text-muted-foreground hover:text-primary transition-colors"
                 >
                   <ExternalLink size={18} />
                 </a>
@@ -49,20 +49,20 @@ const ProjectCard = ({ title, description, tags, link, onClick, index }: Project
               {description}
             </p>
 
-            <div className="flex flex-wrap gap-2 mb-5">
+            <div className="flex flex-wrap gap-2 mb-4">
               {tags.map((tag) => (
                 <span
                   key={tag}
-                  className="px-3 py-1.5 text-xs font-medium rounded-lg bg-secondary text-foreground/80"
+                  className="px-3 py-1 text-xs font-medium rounded-full bg-primary/10 text-primary border border-primary/20"
                 >
                   {tag}
                 </span>
               ))}
             </div>
 
-            <div className="flex items-center text-sm font-medium text-muted-foreground group-hover:text-primary transition-colors duration-300">
+            <div className="flex items-center text-sm text-muted-foreground group-hover:text-primary transition-colors">
               <span>View details</span>
-              <ArrowRight size={16} className="ml-2 transform group-hover:translate-x-1 transition-transform duration-300" />
+              <ArrowRight size={16} className="ml-2 transform group-hover:translate-x-1 transition-transform" />
             </div>
           </div>
         </div>

@@ -13,7 +13,7 @@ const AnimatedText = ({ text, className = "", delay = 0 }: AnimatedTextProps) =>
     hidden: { opacity: 0 },
     visible: {
       opacity: 1,
-      transition: { staggerChildren: 0.12, delayChildren: delay },
+      transition: { staggerChildren: 0.08, delayChildren: delay },
     },
   };
 
@@ -21,23 +21,21 @@ const AnimatedText = ({ text, className = "", delay = 0 }: AnimatedTextProps) =>
     visible: {
       opacity: 1,
       y: 0,
-      filter: "blur(0px)",
       transition: {
         type: "spring" as const,
-        damping: 20,
+        damping: 12,
         stiffness: 100,
       },
     },
     hidden: {
       opacity: 0,
-      y: 30,
-      filter: "blur(8px)",
+      y: 20,
     },
   };
 
   return (
     <motion.span
-      className={`inline ${className}`}
+      className={`inline-flex flex-wrap ${className}`}
       variants={container}
       initial="hidden"
       animate="visible"
@@ -45,9 +43,8 @@ const AnimatedText = ({ text, className = "", delay = 0 }: AnimatedTextProps) =>
       {words.map((word, index) => (
         <motion.span
           key={index}
-          className="inline-block"
+          className="mr-2 inline-block"
           variants={child}
-          style={{ marginRight: "0.3em" }}
         >
           {word}
         </motion.span>
