@@ -24,8 +24,8 @@ const Navbar = () => {
     >
       <div className="mx-auto max-w-7xl">
         <div className="card-glass rounded-2xl px-6 py-4 flex items-center justify-between">
-          <Link to="/" className="font-display text-xl font-semibold text-foreground hover:text-primary transition-colors">
-            SG
+          <Link to="/" className="font-display text-xl font-bold text-foreground hover:text-primary transition-all duration-300 tracking-tight">
+            shaurya
           </Link>
 
           {/* Desktop Navigation */}

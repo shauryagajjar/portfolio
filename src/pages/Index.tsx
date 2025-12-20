@@ -67,12 +67,15 @@ const Index = () => {
             <span className="text-gradient">Shaurya Gajjar</span>
           </motion.h1>
 
-          <div className="text-xl sm:text-2xl md:text-3xl font-display font-medium text-foreground/90 mb-6 leading-relaxed">
-            <AnimatedText
-              text="I build practical tech products that turn ideas into real-world solutions."
-              delay={0.3}
-            />
-          </div>
+          <motion.p
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.3 }}
+            className="text-xl sm:text-2xl md:text-3xl font-display font-medium text-foreground/90 mb-6 leading-relaxed max-w-3xl mx-auto"
+          >
+            I build practical tech products that turn ideas into{" "}
+            <span className="text-gradient font-semibold">real-world solutions.</span>
+          </motion.p>
 
           <motion.p
             initial={{ opacity: 0, y: 20 }}

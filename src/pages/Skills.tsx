@@ -30,7 +30,7 @@ const languagesTools = [
   { name: "TypeScript", level: "Learning" },
   { name: "React", level: "Learning" },
   { name: "Tailwind CSS", level: "Intermediate" },
-  { name: "Git", level: "Basic" },
+  { name: "Git", level: "Intermediate" },
 ];
 
 const Skills = () => {
