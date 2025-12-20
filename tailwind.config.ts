@@ -13,10 +13,10 @@ export default {
       },
     },
     extend: {
-      fontFamily: {
-        display: ['Outfit', 'sans-serif'],
-        body: ['Sora', 'sans-serif'],
-      },
+		fontFamily: {
+			display: ['Clash Display', 'sans-serif'],
+			body: ['General Sans', 'sans-serif'],
+		},
       colors: {
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
