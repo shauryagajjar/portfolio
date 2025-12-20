@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Github, Linkedin, Mail, Phone, MapPin, ArrowUpRight, Sparkles } from "lucide-react";
+import { Instagram, Linkedin, Mail, Phone, ArrowUpRight, Sparkles } from "lucide-react";
 import SectionReveal from "@/components/ui/SectionReveal";
 import PageTransition from "@/components/layout/PageTransition";
 
@@ -22,8 +22,8 @@ const Contact = () => {
   ];
 
   const socialLinks = [
-    { icon: Github, label: "GitHub", href: "#", description: "View my code" },
-    { icon: Linkedin, label: "LinkedIn", href: "#", description: "Connect professionally" },
+    { icon: Instagram, label: "Instagram", href: "https://instagram.com/shaurya_gajjar_", description: "Follow my journey" },
+    { icon: Linkedin, label: "LinkedIn", href: "https://www.linkedin.com/in/shaurya-gajjar-/", description: "Connect professionally" },
   ];
 
   return (
