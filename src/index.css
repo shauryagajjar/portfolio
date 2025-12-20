@@ -93,23 +93,97 @@
     background-image: var(--gradient-primary);
   }
 
+  .text-gradient-animated {
+    @apply bg-clip-text text-transparent;
+    background: linear-gradient(
+      90deg,
+      hsl(217 91% 60%) 0%,
+      hsl(187 71% 53%) 25%,
+      hsl(280 80% 60%) 50%,
+      hsl(187 71% 53%) 75%,
+      hsl(217 91% 60%) 100%
+    );
+    background-size: 200% auto;
+    animation: gradient-text 4s linear infinite;
+  }
+
   .card-glass {
     @apply bg-card/50 backdrop-blur-xl border border-border/50;
     box-shadow: var(--shadow-card);
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .card-glass:hover {
+    box-shadow: var(--shadow-elevated), 0 0 40px -10px hsl(var(--primary) / 0.2);
+  }
+
+  .card-hover-lift {
+    @apply transition-all duration-500;
+  }
+
+  .card-hover-lift:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-elevated), 0 20px 40px -15px hsl(var(--primary) / 0.15);
   }
 
   .glow-effect {
     box-shadow: var(--shadow-glow);
   }
 
+  .glow-hover {
+    @apply transition-all duration-500;
+  }
+
+  .glow-hover:hover {
+    box-shadow: 0 0 60px -10px hsl(var(--primary) / 0.5);
+  }
+
+  .magnetic-button {
+    @apply transition-all duration-300;
+    will-change: transform;
+  }
+
   .section-padding {
     @apply px-6 md:px-12 lg:px-24 py-20 md:py-32;
+  }
+
+  .stagger-item {
+    @apply opacity-0;
+    animation: fade-up 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  .link-underline {
+    @apply relative;
+  }
+
+  .link-underline::after {
+    content: '';
+    @apply absolute bottom-0 left-0 w-full h-0.5 bg-primary origin-right scale-x-0 transition-transform duration-300;
+  }
+
+  .link-underline:hover::after {
+    @apply origin-left scale-x-100;
+  }
+
+  .blur-blob {
+    @apply absolute rounded-full blur-3xl;
+    animation: morph 8s ease-in-out infinite, float-slow 6s ease-in-out infinite;
+  }
+
+  .noise-overlay::before {
+    content: '';
+    @apply absolute inset-0 pointer-events-none opacity-[0.03];
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
   }
 }
 
 @layer utilities {
   .perspective-1000 {
     perspective: 1000px;
+  }
+
+  .perspective-2000 {
+    perspective: 2000px;
   }
 
   .preserve-3d {
@@ -119,4 +193,45 @@
   .backface-hidden {
     backface-visibility: hidden;
   }
+
+  .translate-z-0 {
+    transform: translateZ(0);
+  }
+
+  .translate-z-10 {
+    transform: translateZ(10px);
+  }
+
+  .translate-z-20 {
+    transform: translateZ(20px);
+  }
+
+  .mask-gradient-b {
+    mask-image: linear-gradient(to bottom, black 50%, transparent);
+  }
+
+  .mask-gradient-t {
+    mask-image: linear-gradient(to top, black 50%, transparent);
+  }
+}
+
+@keyframes gradient-text {
+  0%, 100% { background-position: 0% center; }
+  50% { background-position: 200% center; }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-20px); }
 }

@@ -1,10 +1,13 @@
-import { motion } from "framer-motion";
+import { motion, useScroll, useTransform } from "framer-motion";
 import { Link } from "react-router-dom";
-import { ArrowRight, ChevronDown } from "lucide-react";
-import AnimatedText from "@/components/ui/AnimatedText";
+import { ArrowRight, ChevronDown, Sparkles } from "lucide-react";
 import SectionReveal from "@/components/ui/SectionReveal";
 import ProjectCard from "@/components/ProjectCard";
 import PageTransition from "@/components/layout/PageTransition";
+import GlowingOrb from "@/components/ui/GlowingOrb";
+import TextReveal from "@/components/ui/TextReveal";
+import MagneticButton from "@/components/ui/MagneticButton";
+import { useRef } from "react";
 
 const featuredProjects = [
   {
@@ -28,102 +31,129 @@ const featuredProjects = [
 ];
 
 const Index = () => {
+  const heroRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: heroRef,
+    offset: ["start start", "end start"],
+  });
+
+  const heroOpacity = useTransform(scrollYProgress, [0, 0.5], [1, 0]);
+  const heroScale = useTransform(scrollYProgress, [0, 0.5], [1, 0.95]);
+  const heroY = useTransform(scrollYProgress, [0, 0.5], [0, 50]);
+
   return (
     <PageTransition>
       {/* Hero Section */}
-      <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
-        {/* Background effects */}
-        <div className="absolute inset-0 bg-hero-glow" />
-        <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-primary/5 rounded-full blur-3xl animate-pulse" />
-        <div className="absolute bottom-1/4 right-1/4 w-80 h-80 bg-accent/5 rounded-full blur-3xl animate-pulse" style={{ animationDelay: "1s" }} />
+      <motion.section 
+        ref={heroRef}
+        style={{ opacity: heroOpacity, scale: heroScale, y: heroY }}
+        className="relative min-h-screen flex items-center justify-center overflow-hidden"
+      >
+        {/* Animated background orbs */}
+        <GlowingOrb size="xl" color="primary" className="top-1/4 -left-32" delay={0} />
+        <GlowingOrb size="lg" color="accent" className="bottom-1/4 -right-20" delay={1} />
+        <GlowingOrb size="md" color="mixed" className="top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2" delay={0.5} />
         
-        {/* Grid pattern */}
-        <div className="absolute inset-0 opacity-[0.02]" style={{
-          backgroundImage: `linear-gradient(hsl(var(--foreground)) 1px, transparent 1px),
-                           linear-gradient(90deg, hsl(var(--foreground)) 1px, transparent 1px)`,
-          backgroundSize: '60px 60px'
-        }} />
+        {/* Animated grid pattern */}
+        <motion.div 
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 0.02 }}
+          transition={{ duration: 2 }}
+          className="absolute inset-0" 
+          style={{
+            backgroundImage: `linear-gradient(hsl(var(--foreground)) 1px, transparent 1px),
+                             linear-gradient(90deg, hsl(var(--foreground)) 1px, transparent 1px)`,
+            backgroundSize: '60px 60px'
+          }} 
+        />
+
+        {/* Gradient overlay */}
+        <div className="absolute inset-0 bg-gradient-radial from-transparent via-transparent to-background/80" />
 
         <div className="relative z-10 text-center px-6 max-w-5xl mx-auto pt-24">
           <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.5 }}
+            initial={{ opacity: 0, y: 30, scale: 0.9 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
             className="mb-6"
           >
-            <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/20 text-primary text-sm font-medium">
-              <span className="w-2 h-2 bg-primary rounded-full animate-pulse" />
+            <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/20 text-primary text-sm font-medium backdrop-blur-sm">
+              <Sparkles size={14} className="animate-pulse" />
               Student · Builder · Developer
             </span>
           </motion.div>
 
           <motion.h1
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 40 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.1 }}
+            transition={{ duration: 0.8, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
             className="font-display text-5xl sm:text-6xl md:text-8xl font-bold text-foreground mb-6 leading-tight tracking-tight"
           >
-            <span className="text-gradient">Shaurya Gajjar</span>
+            <span className="text-gradient-animated">Shaurya Gajjar</span>
           </motion.h1>
 
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.3 }}
+            transition={{ duration: 0.8, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
             className="text-xl sm:text-2xl md:text-3xl font-display font-medium text-foreground/90 mb-6 leading-relaxed max-w-3xl mx-auto"
           >
             I build practical tech products that turn ideas into{" "}
             <span className="text-gradient font-semibold">real-world solutions.</span>
-          </motion.p>
+          </motion.div>
 
           <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.8 }}
+            initial={{ opacity: 0, y: 20, filter: "blur(10px)" }}
+            animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+            transition={{ duration: 0.8, delay: 0.5, ease: [0.16, 1, 0.3, 1] }}
             className="text-lg text-muted-foreground max-w-2xl mx-auto mb-10"
           >
             Student developer building real projects across web development, AI concepts, and robotics.
           </motion.p>
 
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 1 }}
+            transition={{ duration: 0.6, delay: 0.7, ease: [0.16, 1, 0.3, 1] }}
             className="flex flex-col sm:flex-row items-center justify-center gap-4"
           >
-            <Link
-              to="/projects"
-              className="group inline-flex items-center gap-2 px-8 py-4 rounded-xl bg-primary text-primary-foreground font-medium hover:bg-primary/90 transition-all duration-300 hover:shadow-[0_0_30px_-5px_hsl(var(--primary)/0.5)]"
-            >
-              View Projects
-              <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
-            </Link>
-            <Link
-              to="/contact"
-              className="inline-flex items-center gap-2 px-8 py-4 rounded-xl bg-secondary text-secondary-foreground font-medium border border-border hover:bg-secondary/80 hover:border-primary/30 transition-all duration-300"
-            >
-              Contact Me
-            </Link>
+            <MagneticButton>
+              <Link
+                to="/projects"
+                className="group inline-flex items-center gap-2 px-8 py-4 rounded-xl bg-primary text-primary-foreground font-medium transition-all duration-500 hover:shadow-[0_0_40px_-5px_hsl(var(--primary)/0.6)] hover:scale-105"
+              >
+                View Projects
+                <ArrowRight size={18} className="group-hover:translate-x-1.5 transition-transform duration-300" />
+              </Link>
+            </MagneticButton>
+            <MagneticButton>
+              <Link
+                to="/contact"
+                className="inline-flex items-center gap-2 px-8 py-4 rounded-xl bg-secondary text-secondary-foreground font-medium border border-border transition-all duration-500 hover:bg-secondary/80 hover:border-primary/30 hover:scale-105"
+              >
+                Contact Me
+              </Link>
+            </MagneticButton>
           </motion.div>
         </div>
 
         {/* Scroll indicator */}
         <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 1.5 }}
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 1.2, duration: 0.6 }}
           className="absolute bottom-10 left-1/2 -translate-x-1/2"
         >
           <motion.div
             animate={{ y: [0, 10, 0] }}
-            transition={{ duration: 2, repeat: Infinity }}
+            transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
             className="flex flex-col items-center gap-2 text-muted-foreground"
           >
-            <span className="text-xs uppercase tracking-widest">Scroll</span>
-            <ChevronDown size={20} />
+            <span className="text-xs uppercase tracking-widest font-medium">Scroll</span>
+            <ChevronDown size={20} className="animate-bounce-subtle" />
           </motion.div>
         </motion.div>
-      </section>
+      </motion.section>
 
       {/* Featured Projects Section */}
       <section className="section-padding">
