@@ -1,55 +1,50 @@
-import { useState } from "react";
 import { motion } from "framer-motion";
-import { Send, Github, Linkedin, Mail, CheckCircle } from "lucide-react";
+import { Github, Linkedin, Mail, Phone, MapPin, ArrowUpRight, Sparkles } from "lucide-react";
 import SectionReveal from "@/components/ui/SectionReveal";
 import PageTransition from "@/components/layout/PageTransition";
-import { useToast } from "@/hooks/use-toast";
 
 const Contact = () => {
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    message: "",
-  });
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [isSubmitted, setIsSubmitted] = useState(false);
-  const { toast } = useToast();
+  const contactInfo = [
+    {
+      icon: Mail,
+      label: "Email",
+      value: "shauryaxgajjar@gmail.com",
+      href: "mailto:shauryaxgajjar@gmail.com",
+      color: "from-primary to-accent",
+    },
+    {
+      icon: Phone,
+      label: "Phone",
+      value: "+91 6354332119",
+      href: "tel:+916354332119",
+      color: "from-accent to-primary",
+    },
+  ];
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setIsSubmitting(true);
-
-    // Simulate form submission
-    await new Promise((resolve) => setTimeout(resolve, 1000));
-
-    setIsSubmitting(false);
-    setIsSubmitted(true);
-    toast({
-      title: "Message sent!",
-      description: "Thanks for reaching out. I'll get back to you soon.",
-    });
-
-    setFormData({ name: "", email: "", message: "" });
-    setTimeout(() => setIsSubmitted(false), 3000);
-  };
-
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    setFormData((prev) => ({
-      ...prev,
-      [e.target.name]: e.target.value,
-    }));
-  };
+  const socialLinks = [
+    { icon: Github, label: "GitHub", href: "#", description: "View my code" },
+    { icon: Linkedin, label: "LinkedIn", href: "#", description: "Connect professionally" },
+  ];
 
   return (
     <PageTransition>
-      <div className="pt-32 pb-20">
+      <div className="pt-32 pb-20 min-h-screen">
         {/* Hero Section */}
         <section className="section-padding pt-0">
           <div className="max-w-4xl mx-auto text-center">
             <SectionReveal>
-              <span className="text-primary text-sm font-medium uppercase tracking-widest mb-4 block">
-                Contact
-              </span>
+              <motion.div
+                initial={{ opacity: 0, scale: 0.9 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 0.5 }}
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/20 text-primary text-sm font-medium mb-6"
+              >
+                <Sparkles size={14} className="animate-pulse" />
+                Available for opportunities
+              </motion.div>
+            </SectionReveal>
+            
+            <SectionReveal delay={0.1}>
               <h1 className="font-display text-4xl md:text-5xl lg:text-6xl font-bold text-foreground mb-6 leading-tight">
                 Let's <span className="text-gradient">connect</span>
               </h1>
@@ -61,152 +56,139 @@ const Contact = () => {
         </section>
 
         <section className="section-padding pt-0">
-          <div className="max-w-5xl mx-auto">
-            <div className="grid lg:grid-cols-2 gap-12">
-              {/* Contact Form */}
-              <SectionReveal>
-                <div className="rounded-2xl bg-gradient-to-br from-secondary/60 to-card border border-border/50 p-8">
-                  <h2 className="font-display text-xl font-semibold text-foreground mb-6">
-                    Send a Message
-                  </h2>
-
-                  <form onSubmit={handleSubmit} className="space-y-6">
-                    <div>
-                      <label htmlFor="name" className="block text-sm font-medium text-foreground mb-2">
-                        Name
-                      </label>
-                      <motion.input
-                        whileFocus={{ scale: 1.01 }}
-                        type="text"
-                        id="name"
-                        name="name"
-                        value={formData.name}
-                        onChange={handleChange}
-                        required
-                        className="w-full px-4 py-3 rounded-xl bg-background border border-border focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all text-foreground placeholder:text-muted-foreground"
-                        placeholder="Your name"
-                      />
+          <div className="max-w-4xl mx-auto">
+            {/* Primary Contact Cards */}
+            <SectionReveal delay={0.2}>
+              <div className="grid md:grid-cols-2 gap-6 mb-12">
+                {contactInfo.map((info, index) => (
+                  <motion.a
+                    key={info.label}
+                    href={info.href}
+                    initial={{ opacity: 0, y: 30 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.5, delay: index * 0.1 }}
+                    whileHover={{ y: -8, scale: 1.02 }}
+                    whileTap={{ scale: 0.98 }}
+                    className="group relative overflow-hidden rounded-2xl bg-gradient-to-br from-secondary/80 to-card border border-border/50 p-8 transition-all duration-500 hover:border-primary/50 hover:shadow-[0_20px_60px_-15px_hsl(var(--primary)/0.3)]"
+                  >
+                    {/* Gradient overlay on hover */}
+                    <div className={`absolute inset-0 bg-gradient-to-br ${info.color} opacity-0 group-hover:opacity-5 transition-opacity duration-500`} />
+                    
+                    {/* Animated border glow */}
+                    <div className="absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                      <div className="absolute inset-[-1px] rounded-2xl bg-gradient-to-r from-primary/50 via-accent/50 to-primary/50 blur-sm" />
                     </div>
-
-                    <div>
-                      <label htmlFor="email" className="block text-sm font-medium text-foreground mb-2">
-                        Email
-                      </label>
-                      <motion.input
-                        whileFocus={{ scale: 1.01 }}
-                        type="email"
-                        id="email"
-                        name="email"
-                        value={formData.email}
-                        onChange={handleChange}
-                        required
-                        className="w-full px-4 py-3 rounded-xl bg-background border border-border focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all text-foreground placeholder:text-muted-foreground"
-                        placeholder="your@email.com"
-                      />
-                    </div>
-
-                    <div>
-                      <label htmlFor="message" className="block text-sm font-medium text-foreground mb-2">
-                        Message
-                      </label>
-                      <motion.textarea
-                        whileFocus={{ scale: 1.01 }}
-                        id="message"
-                        name="message"
-                        value={formData.message}
-                        onChange={handleChange}
-                        required
-                        rows={5}
-                        className="w-full px-4 py-3 rounded-xl bg-background border border-border focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all text-foreground placeholder:text-muted-foreground resize-none"
-                        placeholder="Your message..."
-                      />
-                    </div>
-
-                    <motion.button
-                      whileHover={{ scale: 1.02 }}
-                      whileTap={{ scale: 0.98 }}
-                      type="submit"
-                      disabled={isSubmitting}
-                      className="w-full py-4 rounded-xl bg-primary text-primary-foreground font-medium flex items-center justify-center gap-2 hover:bg-primary/90 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
-                    >
-                      {isSubmitting ? (
-                        <span>Sending...</span>
-                      ) : isSubmitted ? (
-                        <>
-                          <CheckCircle size={18} />
-                          Sent!
-                        </>
-                      ) : (
-                        <>
-                          <Send size={18} />
-                          Send Message
-                        </>
-                      )}
-                    </motion.button>
-                  </form>
-                </div>
-              </SectionReveal>
-
-              {/* Contact Info */}
-              <SectionReveal delay={0.1}>
-                <div className="space-y-8">
-                  <div>
-                    <h2 className="font-display text-xl font-semibold text-foreground mb-4">
-                      Other Ways to Connect
-                    </h2>
-                    <p className="text-muted-foreground leading-relaxed">
-                      Feel free to reach out through any of these platforms. I'm always open to discussing new projects, creative ideas, or opportunities.
-                    </p>
-                  </div>
-
-                  <div className="space-y-4">
-                    {[
-                      { icon: Github, label: "GitHub", href: "#", description: "Check out my code" },
-                      { icon: Linkedin, label: "LinkedIn", href: "#", description: "Let's connect professionally" },
-                      { icon: Mail, label: "Email", href: "mailto:contact@shaurya.dev", description: "Direct communication" },
-                    ].map((link, index) => (
-                      <motion.a
-                        key={link.label}
-                        href={link.href}
-                        target={link.href.startsWith("http") ? "_blank" : undefined}
-                        rel={link.href.startsWith("http") ? "noopener noreferrer" : undefined}
-                        initial={{ opacity: 0, x: -20 }}
-                        whileInView={{ opacity: 1, x: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ delay: index * 0.1 }}
-                        whileHover={{ x: 5 }}
-                        className="flex items-center gap-4 p-4 rounded-xl bg-secondary/50 border border-border/50 hover:border-primary/30 transition-all group"
+                    
+                    <div className="relative z-10 flex items-start gap-5">
+                      <motion.div
+                        whileHover={{ rotate: [0, -10, 10, 0] }}
+                        transition={{ duration: 0.5 }}
+                        className={`p-4 rounded-2xl bg-gradient-to-br ${info.color} text-primary-foreground shadow-lg`}
                       >
-                        <div className="p-3 rounded-xl bg-primary/10 text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-colors">
-                          <link.icon size={24} />
-                        </div>
-                        <div>
-                          <h3 className="font-display font-semibold text-foreground">
-                            {link.label}
-                          </h3>
-                          <p className="text-sm text-muted-foreground">
-                            {link.description}
-                          </p>
-                        </div>
-                      </motion.a>
-                    ))}
-                  </div>
-
-                  {/* Availability */}
-                  <div className="p-6 rounded-xl bg-gradient-to-br from-primary/10 to-accent/10 border border-primary/20">
-                    <div className="flex items-center gap-3 mb-3">
-                      <span className="w-3 h-3 bg-green-500 rounded-full animate-pulse" />
-                      <span className="font-display font-semibold text-foreground">
-                        Currently Available
-                      </span>
+                        <info.icon size={28} />
+                      </motion.div>
+                      <div className="flex-1">
+                        <span className="text-sm font-medium text-muted-foreground uppercase tracking-wider mb-1 block">
+                          {info.label}
+                        </span>
+                        <span className="font-display text-xl font-semibold text-foreground group-hover:text-primary transition-colors duration-300">
+                          {info.value}
+                        </span>
+                      </div>
+                      <ArrowUpRight 
+                        size={20} 
+                        className="text-muted-foreground group-hover:text-primary group-hover:translate-x-1 group-hover:-translate-y-1 transition-all duration-300" 
+                      />
                     </div>
-                    <p className="text-sm text-muted-foreground">
-                      Open to collaborations, internship opportunities, and interesting projects.
-                    </p>
-                  </div>
+                  </motion.a>
+                ))}
+              </div>
+            </SectionReveal>
+
+            {/* Social Links */}
+            <SectionReveal delay={0.3}>
+              <div className="mb-12">
+                <h2 className="font-display text-lg font-semibold text-foreground mb-6 flex items-center gap-3">
+                  <span className="w-8 h-[2px] bg-gradient-to-r from-primary to-accent rounded-full" />
+                  Connect on Social
+                </h2>
+                <div className="grid md:grid-cols-2 gap-4">
+                  {socialLinks.map((link, index) => (
+                    <motion.a
+                      key={link.label}
+                      href={link.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      initial={{ opacity: 0, x: -30 }}
+                      whileInView={{ opacity: 1, x: 0 }}
+                      viewport={{ once: true }}
+                      transition={{ duration: 0.4, delay: index * 0.1 }}
+                      whileHover={{ x: 8 }}
+                      className="group flex items-center gap-4 p-5 rounded-xl bg-secondary/50 border border-border/50 hover:border-primary/30 hover:bg-secondary/80 transition-all duration-300"
+                    >
+                      <div className="p-3 rounded-xl bg-primary/10 text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-all duration-300 group-hover:scale-110">
+                        <link.icon size={22} />
+                      </div>
+                      <div className="flex-1">
+                        <h3 className="font-display font-semibold text-foreground">
+                          {link.label}
+                        </h3>
+                        <p className="text-sm text-muted-foreground">
+                          {link.description}
+                        </p>
+                      </div>
+                      <ArrowUpRight 
+                        size={18} 
+                        className="text-muted-foreground opacity-0 group-hover:opacity-100 group-hover:translate-x-1 group-hover:-translate-y-1 transition-all duration-300" 
+                      />
+                    </motion.a>
+                  ))}
                 </div>
-              </SectionReveal>
-            </div>
+              </div>
+            </SectionReveal>
+
+            {/* Availability Card */}
+            <SectionReveal delay={0.4}>
+              <motion.div
+                initial={{ opacity: 0, scale: 0.95 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5 }}
+                className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-primary/10 via-secondary to-accent/10 border border-primary/20 p-8 md:p-10"
+              >
+                {/* Animated background elements */}
+                <div className="absolute top-0 right-0 w-64 h-64 bg-primary/10 rounded-full blur-3xl animate-pulse" />
+                <div className="absolute bottom-0 left-0 w-48 h-48 bg-accent/10 rounded-full blur-3xl animate-pulse" style={{ animationDelay: "1s" }} />
+                
+                <div className="relative z-10 flex flex-col md:flex-row items-start md:items-center gap-6">
+                  <div className="flex items-center gap-4">
+                    <div className="relative">
+                      <span className="absolute inset-0 w-4 h-4 bg-green-500 rounded-full animate-ping opacity-75" />
+                      <span className="relative block w-4 h-4 bg-green-500 rounded-full" />
+                    </div>
+                    <div>
+                      <h3 className="font-display text-xl font-bold text-foreground mb-1">
+                        Currently Available
+                      </h3>
+                      <p className="text-muted-foreground">
+                        Open to collaborations, internship opportunities, and interesting projects.
+                      </p>
+                    </div>
+                  </div>
+                  
+                  <motion.a
+                    href="mailto:shauryaxgajjar@gmail.com"
+                    whileHover={{ scale: 1.05 }}
+                    whileTap={{ scale: 0.95 }}
+                    className="md:ml-auto px-6 py-3 rounded-xl bg-primary text-primary-foreground font-medium hover:bg-primary/90 transition-all duration-300 flex items-center gap-2 shadow-lg hover:shadow-primary/25"
+                  >
+                    <Mail size={18} />
+                    Get in Touch
+                  </motion.a>
+                </div>
+              </motion.div>
+            </SectionReveal>
           </div>
         </section>
       </div>
