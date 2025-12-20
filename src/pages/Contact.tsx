@@ -22,7 +22,7 @@ const Contact = () => {
   ];
 
   const socialLinks = [
-    { icon: Instagram, label: "Instagram", href: "https://instagram.com/shaurya_gajjar_", description: "Follow my journey" },
+    { icon: Instagram, label: "Instagram", href: "https://www.instagram.com/shaurya_gajjar_/", description: "Follow my journey" },
     { icon: Linkedin, label: "LinkedIn", href: "https://www.linkedin.com/in/shaurya-gajjar-/", description: "Connect professionally" },
   ];
 
