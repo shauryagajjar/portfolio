@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { Linkedin, Mail } from "lucide-react";
+import { Instagram, Linkedin, Mail } from "lucide-react";
 
 const Footer = () => {
   return (
@@ -29,6 +29,7 @@ const Footer = () => {
             className="flex items-center gap-6"
           >
             {[
+              { icon: Instagram, href: "https://www.instagram.com/shaurya_gajjar_/", label: "Instagram", external: true },
               { icon: Linkedin, href: "https://www.linkedin.com/in/shaurya-gajjar-/", label: "LinkedIn", external: true },
               { icon: Mail, href: "/contact", label: "Email", external: false },
             ].map((social, index) => (
