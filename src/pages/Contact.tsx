@@ -92,7 +92,7 @@ const Contact = () => {
                         <span className="text-sm font-medium text-muted-foreground uppercase tracking-wider mb-1 block">
                           {info.label}
                         </span>
-                        <span className="font-display text-base sm:text-xl font-semibold text-foreground group-hover:text-primary transition-colors duration-300 break-all">
+                        <span className="font-display text-sm xs:text-base sm:text-lg md:text-xl font-semibold text-foreground group-hover:text-primary transition-colors duration-300 whitespace-nowrap">
                           {info.value}
                         </span>
                       </div>
