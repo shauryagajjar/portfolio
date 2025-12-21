@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { Github, Linkedin, Mail } from "lucide-react";
+import { Linkedin, Mail } from "lucide-react";
 
 const Footer = () => {
   return (
@@ -29,18 +29,30 @@ const Footer = () => {
             className="flex items-center gap-6"
           >
             {[
-              { icon: Github, href: "#", label: "GitHub" },
-              { icon: Linkedin, href: "#", label: "LinkedIn" },
-              { icon: Mail, href: "/contact", label: "Email" },
+              { icon: Linkedin, href: "https://www.linkedin.com/in/shaurya-gajjar-/", label: "LinkedIn", external: true },
+              { icon: Mail, href: "/contact", label: "Email", external: false },
             ].map((social, index) => (
-              <Link
-                key={social.label}
-                to={social.href}
-                className="p-2 text-muted-foreground hover:text-primary transition-colors"
-                aria-label={social.label}
-              >
-                <social.icon size={20} />
-              </Link>
+              social.external ? (
+                <a
+                  key={social.label}
+                  href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="p-2 text-muted-foreground hover:text-primary transition-colors"
+                  aria-label={social.label}
+                >
+                  <social.icon size={20} />
+                </a>
+              ) : (
+                <Link
+                  key={social.label}
+                  to={social.href}
+                  className="p-2 text-muted-foreground hover:text-primary transition-colors"
+                  aria-label={social.label}
+                >
+                  <social.icon size={20} />
+                </Link>
+              )
             ))}
           </motion.div>
 
