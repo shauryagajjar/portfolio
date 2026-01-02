@@ -2,6 +2,8 @@ import { motion } from "framer-motion";
 import { Calendar, MapPin, Briefcase } from "lucide-react";
 import PageTransition from "@/components/layout/PageTransition";
 import SectionReveal from "@/components/ui/SectionReveal";
+import kochiCertificate from "@/assets/kochi-certificate.jpeg";
+import robofestCertificate from "@/assets/robofest-certificate.jpeg";
 
 const experiences = [
   {
@@ -10,6 +12,7 @@ const experiences = [
     date: "Month, Year",
     description:
       "Participated in an international entrepreneurship bootcamp focused on innovation, startups, and business strategy. Learned idea validation, teamwork, pitching fundamentals, and how to approach real-world problems with a business mindset.",
+    images: [],
   },
   {
     event: "Kochi Entrepreneurship Bootcamp",
@@ -17,6 +20,7 @@ const experiences = [
     date: "Month, Year",
     description:
       "Took part in an entrepreneurship bootcamp centered on problem identification, solution development, and presentation skills. Strengthened communication, critical thinking, and confidence in presenting ideas.",
+    images: [kochiCertificate],
   },
   {
     event: "Robofest",
@@ -24,6 +28,7 @@ const experiences = [
     date: "Month, Year",
     description:
       "Competed in a robotics competition focused on autonomous robot challenges. Worked on lane following and obstacle avoidance, developing strong logical thinking, programming skills, and teamwork under competitive conditions.",
+    images: [robofestCertificate],
   },
 ];
 
@@ -94,6 +99,22 @@ const Experience = () => {
                     <p className="text-muted-foreground leading-relaxed">
                       {exp.description}
                     </p>
+
+                    {/* Images */}
+                    {exp.images && exp.images.length > 0 && (
+                      <div className="mt-4 flex flex-wrap gap-3">
+                        {exp.images.map((img, imgIndex) => (
+                          <motion.img
+                            key={imgIndex}
+                            src={img}
+                            alt={`${exp.event} certificate ${imgIndex + 1}`}
+                            className="rounded-lg w-full max-w-sm object-cover border border-border shadow-sm hover:shadow-md transition-shadow cursor-pointer"
+                            whileHover={{ scale: 1.02 }}
+                            onClick={() => window.open(img, '_blank')}
+                          />
+                        ))}
+                      </div>
+                    )}
                   </div>
                 </motion.div>
               </SectionReveal>
