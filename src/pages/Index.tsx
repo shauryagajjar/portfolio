@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
-import { ArrowRight, ChevronDown } from "lucide-react";
+import { ArrowRight, ChevronDown, Briefcase } from "lucide-react";
 import AnimatedText from "@/components/ui/AnimatedText";
 import SectionReveal from "@/components/ui/SectionReveal";
 import ProjectCard from "@/components/ProjectCard";
@@ -97,6 +97,13 @@ const Index = () => {
             >
               View Projects
               <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
+            </Link>
+            <Link
+              to="/experience"
+              className="group inline-flex items-center gap-2 px-8 py-4 rounded-xl bg-primary text-primary-foreground font-medium hover:bg-primary/90 transition-all duration-300 hover:shadow-[0_0_30px_-5px_hsl(var(--primary)/0.5)]"
+            >
+              <Briefcase size={18} />
+              Experience
             </Link>
             <Link
               to="/contact"
