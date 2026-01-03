@@ -13,11 +13,13 @@ import Projects from "./pages/Projects";
 import Skills from "./pages/Skills";
 import Contact from "./pages/Contact";
 import NotFound from "./pages/NotFound";
+import useSmoothScroll from "./hooks/useSmoothScroll";
 
 const queryClient = new QueryClient();
 
 const AnimatedRoutes = () => {
   const location = useLocation();
+  useSmoothScroll();
 
   return (
     <AnimatePresence mode="wait">
