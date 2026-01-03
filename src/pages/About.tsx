@@ -2,6 +2,8 @@ import { motion } from "framer-motion";
 import { Code, Lightbulb, Rocket, Wrench } from "lucide-react";
 import SectionReveal from "@/components/ui/SectionReveal";
 import PageTransition from "@/components/layout/PageTransition";
+import StaggerContainer from "@/components/ui/StaggerContainer";
+import StaggerItem from "@/components/ui/StaggerItem";
 
 const values = [
   {
@@ -45,15 +47,33 @@ const About = () => {
 
             <SectionReveal delay={0.1}>
               <div className="prose prose-lg prose-invert max-w-none">
-                <p className="text-lg text-muted-foreground leading-relaxed mb-6">
+                <motion.p 
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: 0.2 }}
+                  className="text-lg text-muted-foreground leading-relaxed mb-6"
+                >
                   I'm Shaurya Gajjar, a school student and self-driven tech builder who enjoys learning by building real projects. Rather than focusing solely on theory, I prefer getting my hands dirty with actual code and hardware.
-                </p>
-                <p className="text-lg text-muted-foreground leading-relaxed mb-6">
+                </motion.p>
+                <motion.p 
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: 0.3 }}
+                  className="text-lg text-muted-foreground leading-relaxed mb-6"
+                >
                   My journey in technology spans across web development, robotics, and early-stage AI concepts. I'm currently at a student level, balancing my studies while actively working on projects that challenge me to grow.
-                </p>
-                <p className="text-lg text-muted-foreground leading-relaxed">
+                </motion.p>
+                <motion.p 
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: 0.4 }}
+                  className="text-lg text-muted-foreground leading-relaxed"
+                >
                   I design and build websites, work on student-focused educational tech projects, and experiment with hardware using platforms like Raspberry Pi. For me, the most exciting part of technology is turning abstract ideas into working products.
-                </p>
+                </motion.p>
               </div>
             </SectionReveal>
           </div>
@@ -73,28 +93,31 @@ const About = () => {
               </div>
             </SectionReveal>
 
-            <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-              {values.map((value, index) => (
-                <motion.div
-                  key={value.title}
-                  initial={{ opacity: 0, y: 30 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: index * 0.1 }}
-                  className="group p-6 rounded-2xl bg-gradient-to-br from-secondary/60 to-card border border-border/50 hover:border-primary/30 transition-all duration-300"
-                >
-                  <div className="mb-4 p-3 w-fit rounded-xl bg-primary/10 text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-colors duration-300">
-                    <value.icon size={24} />
-                  </div>
-                  <h3 className="font-display text-lg font-semibold text-foreground mb-2">
-                    {value.title}
-                  </h3>
-                  <p className="text-sm text-muted-foreground leading-relaxed">
-                    {value.description}
-                  </p>
-                </motion.div>
+            <StaggerContainer className="grid md:grid-cols-2 lg:grid-cols-4 gap-6" staggerDelay={0.12}>
+              {values.map((value) => (
+                <StaggerItem key={value.title}>
+                  <motion.div
+                    whileHover={{ y: -8, scale: 1.02 }}
+                    transition={{ duration: 0.3 }}
+                    className="group h-full p-6 rounded-2xl bg-gradient-to-br from-secondary/60 to-card border border-border/50 hover:border-primary/30 transition-all duration-300"
+                  >
+                    <motion.div 
+                      whileHover={{ rotate: [0, -10, 10, 0], scale: 1.1 }}
+                      transition={{ duration: 0.4 }}
+                      className="mb-4 p-3 w-fit rounded-xl bg-primary/10 text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-colors duration-300"
+                    >
+                      <value.icon size={24} />
+                    </motion.div>
+                    <h3 className="font-display text-lg font-semibold text-foreground mb-2">
+                      {value.title}
+                    </h3>
+                    <p className="text-sm text-muted-foreground leading-relaxed">
+                      {value.description}
+                    </p>
+                  </motion.div>
+                </StaggerItem>
               ))}
-            </div>
+            </StaggerContainer>
           </div>
         </section>
 
@@ -110,26 +133,30 @@ const About = () => {
                   <h2 className="font-display text-2xl md:text-3xl font-bold text-foreground mb-6">
                     How I Learn
                   </h2>
-                  <ul className="space-y-4">
+                  <StaggerContainer className="space-y-4" staggerDelay={0.12} delayChildren={0.2}>
                     {[
                       "Project-based learning — I learn best by building actual projects",
                       "Experimenting and iterating — Failure is part of the process",
                       "Improving UI/UX through feedback — Every critique makes me better",
                       "Building real things instead of only studying concepts",
                     ].map((item, index) => (
-                      <motion.li
-                        key={index}
-                        initial={{ opacity: 0, x: -20 }}
-                        whileInView={{ opacity: 1, x: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ delay: index * 0.1 }}
-                        className="flex items-start gap-3"
-                      >
-                        <span className="mt-2 w-2 h-2 rounded-full bg-primary shrink-0" />
-                        <span className="text-muted-foreground">{item}</span>
-                      </motion.li>
+                      <StaggerItem key={index} type="slide">
+                        <motion.li
+                          whileHover={{ x: 8 }}
+                          className="flex items-start gap-3 list-none"
+                        >
+                          <motion.span 
+                            initial={{ scale: 0 }}
+                            whileInView={{ scale: 1 }}
+                            viewport={{ once: true }}
+                            transition={{ delay: 0.3 + index * 0.1, type: "spring" }}
+                            className="mt-2 w-2 h-2 rounded-full bg-primary shrink-0" 
+                          />
+                          <span className="text-muted-foreground">{item}</span>
+                        </motion.li>
+                      </StaggerItem>
                     ))}
-                  </ul>
+                  </StaggerContainer>
                 </div>
               </div>
             </SectionReveal>

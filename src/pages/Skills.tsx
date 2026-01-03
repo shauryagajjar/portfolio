@@ -1,8 +1,10 @@
 import { motion } from "framer-motion";
-import { Globe, Cpu, Brain, FileCode, Terminal } from "lucide-react";
+import { Globe, Cpu, Brain } from "lucide-react";
 import SkillCard from "@/components/SkillCard";
 import SectionReveal from "@/components/ui/SectionReveal";
 import PageTransition from "@/components/layout/PageTransition";
+import StaggerContainer from "@/components/ui/StaggerContainer";
+import StaggerItem from "@/components/ui/StaggerItem";
 
 const coreDomains = [
   {
@@ -64,17 +66,18 @@ const Skills = () => {
               </h2>
             </SectionReveal>
 
-            <div className="grid md:grid-cols-3 gap-6">
+            <StaggerContainer className="grid md:grid-cols-3 gap-6" staggerDelay={0.15}>
               {coreDomains.map((domain, index) => (
-                <SkillCard
-                  key={domain.title}
-                  icon={domain.icon}
-                  title={domain.title}
-                  description={domain.description}
-                  index={index}
-                />
+                <StaggerItem key={domain.title}>
+                  <SkillCard
+                    icon={domain.icon}
+                    title={domain.title}
+                    description={domain.description}
+                    index={index}
+                  />
+                </StaggerItem>
               ))}
-            </div>
+            </StaggerContainer>
           </div>
         </section>
 
@@ -87,29 +90,26 @@ const Skills = () => {
               </h2>
             </SectionReveal>
 
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-              {languagesTools.map((skill, index) => (
-                <motion.div
-                  key={skill.name}
-                  initial={{ opacity: 0, scale: 0.9 }}
-                  whileInView={{ opacity: 1, scale: 1 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.3, delay: index * 0.05 }}
-                  whileHover={{ scale: 1.05, y: -5 }}
-                  className="group relative overflow-hidden p-6 rounded-xl bg-gradient-to-br from-secondary/60 to-card border border-border/50 hover:border-primary/30 transition-all duration-300 text-center"
-                >
-                  <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-accent/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                  <div className="relative z-10">
-                    <h3 className="font-display font-semibold text-foreground mb-1">
-                      {skill.name}
-                    </h3>
-                    <span className="text-xs text-muted-foreground">
-                      {skill.level}
-                    </span>
-                  </div>
-                </motion.div>
+            <StaggerContainer className="grid grid-cols-2 md:grid-cols-4 gap-4" staggerDelay={0.08}>
+              {languagesTools.map((skill) => (
+                <StaggerItem key={skill.name} type="scale">
+                  <motion.div
+                    whileHover={{ scale: 1.05, y: -5 }}
+                    className="group relative overflow-hidden p-6 rounded-xl bg-gradient-to-br from-secondary/60 to-card border border-border/50 hover:border-primary/30 transition-all duration-300 text-center"
+                  >
+                    <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-accent/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                    <div className="relative z-10">
+                      <h3 className="font-display font-semibold text-foreground mb-1">
+                        {skill.name}
+                      </h3>
+                      <span className="text-xs text-muted-foreground">
+                        {skill.level}
+                      </span>
+                    </div>
+                  </motion.div>
+                </StaggerItem>
               ))}
-            </div>
+            </StaggerContainer>
           </div>
         </section>
 
@@ -127,20 +127,18 @@ const Skills = () => {
                   <p className="text-muted-foreground leading-relaxed mb-6">
                     Technology evolves rapidly, and so do I. I'm currently deepening my knowledge in:
                   </p>
-                  <div className="flex flex-wrap gap-3">
-                    {["React Ecosystem", "Python for AI", "API Development", "System Design"].map((topic, index) => (
-                      <motion.span
-                        key={topic}
-                        initial={{ opacity: 0, y: 10 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ delay: index * 0.1 }}
-                        className="px-4 py-2 rounded-full bg-primary/10 text-primary border border-primary/20 text-sm font-medium"
-                      >
-                        {topic}
-                      </motion.span>
+                  <StaggerContainer className="flex flex-wrap gap-3" staggerDelay={0.1} delayChildren={0.2}>
+                    {["React Ecosystem", "Python for AI", "API Development", "System Design"].map((topic) => (
+                      <StaggerItem key={topic} type="scale">
+                        <motion.span
+                          whileHover={{ scale: 1.1, y: -2 }}
+                          className="px-4 py-2 rounded-full bg-primary/10 text-primary border border-primary/20 text-sm font-medium cursor-default"
+                        >
+                          {topic}
+                        </motion.span>
+                      </StaggerItem>
                     ))}
-                  </div>
+                  </StaggerContainer>
                 </div>
               </div>
             </SectionReveal>
