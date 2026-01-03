@@ -1,9 +1,11 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { X, ExternalLink, ArrowLeft } from "lucide-react";
+import { X, ExternalLink } from "lucide-react";
 import ProjectCard from "@/components/ProjectCard";
 import SectionReveal from "@/components/ui/SectionReveal";
 import PageTransition from "@/components/layout/PageTransition";
+import StaggerContainer from "@/components/ui/StaggerContainer";
+import StaggerItem from "@/components/ui/StaggerItem";
 
 interface Project {
   id: string;
@@ -126,19 +128,20 @@ const Projects = () => {
               </h2>
             </SectionReveal>
 
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <StaggerContainer className="grid md:grid-cols-2 lg:grid-cols-3 gap-6" staggerDelay={0.1}>
               {projects.map((project, index) => (
-                <ProjectCard
-                  key={project.id}
-                  title={project.title}
-                  description={project.description}
-                  tags={project.tags}
-                  link={project.link}
-                  index={index}
-                  onClick={() => setSelectedProject(project)}
-                />
+                <StaggerItem key={project.id}>
+                  <ProjectCard
+                    title={project.title}
+                    description={project.description}
+                    tags={project.tags}
+                    link={project.link}
+                    index={index}
+                    onClick={() => setSelectedProject(project)}
+                  />
+                </StaggerItem>
               ))}
-            </div>
+            </StaggerContainer>
           </div>
         </section>
 
@@ -154,25 +157,24 @@ const Projects = () => {
               </p>
             </SectionReveal>
 
-            <div className="grid md:grid-cols-3 gap-4">
-              {labProjects.map((project, index) => (
-                <motion.div
-                  key={project.title}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: index * 0.1 }}
-                  className="p-6 rounded-xl bg-secondary/50 border border-border/50 hover:border-primary/30 transition-colors"
-                >
-                  <h3 className="font-display font-semibold text-foreground mb-2">
-                    {project.title}
-                  </h3>
-                  <p className="text-sm text-muted-foreground">
-                    {project.description}
-                  </p>
-                </motion.div>
+            <StaggerContainer className="grid md:grid-cols-3 gap-4" staggerDelay={0.12}>
+              {labProjects.map((project) => (
+                <StaggerItem key={project.title} type="fade">
+                  <motion.div
+                    whileHover={{ y: -5, scale: 1.02 }}
+                    transition={{ duration: 0.3 }}
+                    className="p-6 rounded-xl bg-secondary/50 border border-border/50 hover:border-primary/30 transition-colors"
+                  >
+                    <h3 className="font-display font-semibold text-foreground mb-2">
+                      {project.title}
+                    </h3>
+                    <p className="text-sm text-muted-foreground">
+                      {project.description}
+                    </p>
+                  </motion.div>
+                </StaggerItem>
               ))}
-            </div>
+            </StaggerContainer>
           </div>
         </section>
 
@@ -187,21 +189,28 @@ const Projects = () => {
               onClick={() => setSelectedProject(null)}
             >
               <motion.div
-                initial={{ opacity: 0, scale: 0.95, y: 20 }}
+                initial={{ opacity: 0, scale: 0.9, y: 40 }}
                 animate={{ opacity: 1, scale: 1, y: 0 }}
-                exit={{ opacity: 0, scale: 0.95, y: 20 }}
-                transition={{ duration: 0.3 }}
+                exit={{ opacity: 0, scale: 0.9, y: 40 }}
+                transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
                 className="relative w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-2xl bg-card border border-border p-6 md:p-8"
                 onClick={(e) => e.stopPropagation()}
               >
-                <button
+                <motion.button
+                  whileHover={{ scale: 1.1, rotate: 90 }}
+                  whileTap={{ scale: 0.9 }}
                   onClick={() => setSelectedProject(null)}
                   className="absolute top-4 right-4 p-2 text-muted-foreground hover:text-foreground transition-colors"
                 >
                   <X size={24} />
-                </button>
+                </motion.button>
 
-                <div className="mb-6">
+                <motion.div 
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.1 }}
+                  className="mb-6"
+                >
                   <span className="text-primary text-sm font-medium mb-2 block">
                     {selectedProject.type}
                   </span>
@@ -211,51 +220,69 @@ const Projects = () => {
                   <p className="text-muted-foreground">
                     {selectedProject.longDescription}
                   </p>
-                </div>
+                </motion.div>
 
-                <div className="space-y-6">
-                  <div>
-                    <h3 className="font-display font-semibold text-foreground mb-2">Problem</h3>
-                    <p className="text-muted-foreground">{selectedProject.problem}</p>
-                  </div>
-
-                  <div>
-                    <h3 className="font-display font-semibold text-foreground mb-2">Solution</h3>
-                    <p className="text-muted-foreground">{selectedProject.solution}</p>
-                  </div>
-
-                  <div>
-                    <h3 className="font-display font-semibold text-foreground mb-2">Tech Stack</h3>
-                    <div className="flex flex-wrap gap-2">
-                      {selectedProject.techStack.map((tech) => (
-                        <span
-                          key={tech}
-                          className="px-3 py-1 text-sm rounded-full bg-primary/10 text-primary border border-primary/20"
-                        >
-                          {tech}
-                        </span>
-                      ))}
+                <StaggerContainer className="space-y-6" staggerDelay={0.1} delayChildren={0.2}>
+                  <StaggerItem type="fade">
+                    <div>
+                      <h3 className="font-display font-semibold text-foreground mb-2">Problem</h3>
+                      <p className="text-muted-foreground">{selectedProject.problem}</p>
                     </div>
-                  </div>
+                  </StaggerItem>
 
-                  <div>
-                    <h3 className="font-display font-semibold text-foreground mb-2">What I Learned</h3>
-                    <p className="text-muted-foreground">{selectedProject.learned}</p>
-                  </div>
-                </div>
+                  <StaggerItem type="fade">
+                    <div>
+                      <h3 className="font-display font-semibold text-foreground mb-2">Solution</h3>
+                      <p className="text-muted-foreground">{selectedProject.solution}</p>
+                    </div>
+                  </StaggerItem>
+
+                  <StaggerItem type="fade">
+                    <div>
+                      <h3 className="font-display font-semibold text-foreground mb-2">Tech Stack</h3>
+                      <div className="flex flex-wrap gap-2">
+                        {selectedProject.techStack.map((tech, i) => (
+                          <motion.span
+                            key={tech}
+                            initial={{ opacity: 0, scale: 0.8 }}
+                            animate={{ opacity: 1, scale: 1 }}
+                            transition={{ delay: 0.3 + i * 0.05 }}
+                            whileHover={{ scale: 1.1 }}
+                            className="px-3 py-1 text-sm rounded-full bg-primary/10 text-primary border border-primary/20"
+                          >
+                            {tech}
+                          </motion.span>
+                        ))}
+                      </div>
+                    </div>
+                  </StaggerItem>
+
+                  <StaggerItem type="fade">
+                    <div>
+                      <h3 className="font-display font-semibold text-foreground mb-2">What I Learned</h3>
+                      <p className="text-muted-foreground">{selectedProject.learned}</p>
+                    </div>
+                  </StaggerItem>
+                </StaggerContainer>
 
                 {selectedProject.link && selectedProject.link !== "#" && (
-                  <div className="mt-8 pt-6 border-t border-border">
-                    <a
+                  <motion.div 
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    transition={{ delay: 0.5 }}
+                    className="mt-8 pt-6 border-t border-border"
+                  >
+                    <motion.a
                       href={selectedProject.link}
                       target="_blank"
                       rel="noopener noreferrer"
+                      whileHover={{ x: 5 }}
                       className="inline-flex items-center gap-2 text-primary hover:underline"
                     >
                       View Live Project
                       <ExternalLink size={16} />
-                    </a>
-                  </div>
+                    </motion.a>
+                  </motion.div>
                 )}
               </motion.div>
             </motion.div>
