@@ -5,6 +5,8 @@ import SectionReveal from "@/components/ui/SectionReveal";
 import PageTransition from "@/components/layout/PageTransition";
 import StaggerContainer from "@/components/ui/StaggerContainer";
 import StaggerItem from "@/components/ui/StaggerItem";
+import SkillProgressBar from "@/components/ui/SkillProgressBar";
+import CircularProgress from "@/components/ui/CircularProgress";
 
 const coreDomains = [
   {
@@ -81,35 +83,47 @@ const Skills = () => {
           </div>
         </section>
 
-        {/* Languages & Tools */}
+        {/* Languages & Tools - Progress Bars */}
         <section className="section-padding">
-          <div className="max-w-7xl mx-auto">
+          <div className="max-w-4xl mx-auto">
             <SectionReveal>
               <h2 className="font-display text-2xl font-bold text-foreground mb-8">
                 Languages & Tools
               </h2>
             </SectionReveal>
 
-            <StaggerContainer className="grid grid-cols-2 md:grid-cols-4 gap-4" staggerDelay={0.08}>
-              {languagesTools.map((skill) => (
-                <StaggerItem key={skill.name} type="scale">
-                  <motion.div
-                    whileHover={{ scale: 1.05, y: -5 }}
-                    className="group relative overflow-hidden p-6 rounded-xl bg-gradient-to-br from-secondary/60 to-card border border-border/50 hover:border-primary/30 transition-all duration-300 text-center"
-                  >
-                    <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-accent/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                    <div className="relative z-10">
-                      <h3 className="font-display font-semibold text-foreground mb-1">
-                        {skill.name}
-                      </h3>
-                      <span className="text-xs text-muted-foreground">
-                        {skill.level}
-                      </span>
-                    </div>
-                  </motion.div>
-                </StaggerItem>
+            <div className="grid md:grid-cols-2 gap-x-12 gap-y-6">
+              {languagesTools.map((skill, index) => (
+                <SkillProgressBar
+                  key={skill.name}
+                  name={skill.name}
+                  level={skill.level}
+                  index={index}
+                />
               ))}
-            </StaggerContainer>
+            </div>
+          </div>
+        </section>
+
+        {/* Circular Progress View */}
+        <section className="section-padding pt-0">
+          <div className="max-w-5xl mx-auto">
+            <SectionReveal>
+              <h2 className="font-display text-2xl font-bold text-foreground mb-8 text-center">
+                Proficiency Overview
+              </h2>
+            </SectionReveal>
+
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+              {languagesTools.map((skill, index) => (
+                <CircularProgress
+                  key={skill.name}
+                  name={skill.name}
+                  level={skill.level}
+                  index={index}
+                />
+              ))}
+            </div>
           </div>
         </section>
 
