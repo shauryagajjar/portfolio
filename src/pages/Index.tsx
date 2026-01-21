@@ -17,19 +17,22 @@ const featuredProjects = [
     title: "Budget Buddy",
     description: "A student-focused budgeting platform with interactive tools for financial literacy and money management.",
     tags: ["Web App", "Finance", "Education"],
-    link: "#",
+    link: "https://budgetxbuddy.vercel.app",
+    image: "https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=600&h=400&fit=crop",
   },
   {
     title: "Crypto Basics",
     description: "Beginner-friendly platform explaining cryptocurrency and blockchain in simple, structured language.",
     tags: ["Education", "Crypto", "Web"],
-    link: "#",
+    link: "https://cryptobasics.vercel.app",
+    image: "https://images.unsplash.com/photo-1639762681485-074b7f938ba0?w=600&h=400&fit=crop",
   },
   {
     title: "Managing Waste",
     description: "Educational website focused on sustainability and responsible environmental practices.",
     tags: ["School Project", "Environment", "Education"],
     link: "https://managingwaste.vercel.app",
+    image: "https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?w=600&h=400&fit=crop",
   },
 ];
 
@@ -227,6 +230,7 @@ const Index = () => {
                     description={project.description}
                     tags={project.tags}
                     link={project.link}
+                    image={project.image}
                     index={index}
                   />
                 </StaggerItem>

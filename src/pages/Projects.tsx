@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, ExternalLink } from "lucide-react";
 import ProjectCard from "@/components/ProjectCard";
@@ -6,11 +6,13 @@ import SectionReveal from "@/components/ui/SectionReveal";
 import PageTransition from "@/components/layout/PageTransition";
 import StaggerContainer from "@/components/ui/StaggerContainer";
 import StaggerItem from "@/components/ui/StaggerItem";
+import CategoryFilter from "@/components/ui/CategoryFilter";
 
 interface Project {
   id: string;
   title: string;
   type: string;
+  category: string;
   description: string;
   longDescription: string;
   problem: string;
@@ -19,6 +21,7 @@ interface Project {
   learned: string;
   tags: string[];
   link?: string;
+  image?: string;
 }
 
 const projects: Project[] = [
@@ -26,6 +29,7 @@ const projects: Project[] = [
     id: "budget-buddy",
     title: "Budget Buddy",
     type: "Web Application",
+    category: "Web",
     description: "A student-focused budgeting platform with interactive tools for financial literacy and money management.",
     longDescription: "Budget Buddy is a comprehensive web application designed specifically for students to understand and manage their finances. It features interactive tools, notes, and simulations that make learning about money management engaging and practical.",
     problem: "Many students struggle with basic financial literacy and have no practical tools to learn money management in an engaging way.",
@@ -34,11 +38,13 @@ const projects: Project[] = [
     learned: "Gained deep understanding of user-centric design principles and the importance of making complex topics accessible through good UX.",
     tags: ["Web App", "Finance", "Education"],
     link: "https://budgetxbuddy.vercel.app",
+    image: "https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=600&h=400&fit=crop",
   },
   {
     id: "crypto-basics",
     title: "Crypto Basics",
     type: "Educational Web Project",
+    category: "Education",
     description: "Beginner-friendly platform explaining cryptocurrency and blockchain in simple, structured language.",
     longDescription: "An educational platform that breaks down complex cryptocurrency and blockchain concepts into digestible, beginner-friendly content. The focus is on clarity and structured learning paths.",
     problem: "Cryptocurrency concepts are often explained with too much jargon, making it inaccessible for beginners.",
@@ -47,11 +53,13 @@ const projects: Project[] = [
     learned: "Learned how to simplify complex technical topics and organize content for optimal learning progression.",
     tags: ["Education", "Crypto", "Web"],
     link: "https://cryptobasics.vercel.app",
+    image: "https://images.unsplash.com/photo-1639762681485-074b7f938ba0?w=600&h=400&fit=crop",
   },
   {
     id: "managing-waste",
     title: "Managing Waste",
     type: "Educational Website",
+    category: "Education",
     description: "A school project website focused on waste management, sustainability, and environmental practices.",
     longDescription: "A comprehensive educational website created as a school project, focusing on waste management awareness, sustainability practices, and responsible environmental behavior.",
     problem: "Lack of accessible, student-friendly resources about waste management and environmental responsibility.",
@@ -60,11 +68,13 @@ const projects: Project[] = [
     learned: "Understood the importance of research-backed content and how design can drive awareness for important causes.",
     tags: ["School Project", "Environment", "Education"],
     link: "https://managingwaste.vercel.app",
+    image: "https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?w=600&h=400&fit=crop",
   },
   {
     id: "indus-valley",
     title: "Indus Valley School Project",
     type: "Educational Website",
+    category: "Education",
     description: "An interactive school project exploring the ancient Indus Valley Civilization with engaging content and visuals.",
     longDescription: "A comprehensive educational website created as a school project, focusing on the history, culture, and achievements of the ancient Indus Valley Civilization.",
     problem: "Historical topics can be dry and unengaging for students learning about ancient civilizations.",
@@ -73,11 +83,13 @@ const projects: Project[] = [
     learned: "Learned how to present historical information in an engaging way through good design and content structure.",
     tags: ["School Project", "History", "Education"],
     link: "https://indusvalleyproject.vercel.app/",
+    image: "https://images.unsplash.com/photo-1599661046289-e31897846e41?w=600&h=400&fit=crop",
   },
   {
     id: "robofest",
     title: "RoboFest 5.0",
     type: "Robotics Project",
+    category: "Robotics",
     description: "AI Autonomous Driving Robot built with Raspberry Pi using Python and OpenCV for real-time navigation.",
     longDescription: "Built an autonomous Raspberry Pi–based robot using Python and OpenCV that detects lanes, reads QR/ArUco signs, and makes real-time navigation decisions. Designed and integrated complete hardware–software system including motor control, sensors, and vision processing.",
     problem: "Building an autonomous robot that can navigate in real-time requires integrating complex hardware and software systems.",
@@ -86,6 +98,7 @@ const projects: Project[] = [
     learned: "Gained hands-on experience with hardware-software integration, computer vision, and real-time embedded systems programming.",
     tags: ["Robotics", "AI", "Hardware"],
     link: undefined,
+    image: "https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=600&h=400&fit=crop",
   },
 ];
 
@@ -97,6 +110,19 @@ const labProjects = [
 
 const Projects = () => {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+  const [activeCategory, setActiveCategory] = useState("All");
+
+  // Extract unique categories
+  const categories = useMemo(() => {
+    const uniqueCategories = [...new Set(projects.map((p) => p.category))];
+    return ["All", ...uniqueCategories];
+  }, []);
+
+  // Filter projects based on category
+  const filteredProjects = useMemo(() => {
+    if (activeCategory === "All") return projects;
+    return projects.filter((p) => p.category === activeCategory);
+  }, [activeCategory]);
 
   return (
     <PageTransition>
@@ -123,25 +149,54 @@ const Projects = () => {
         <section className="section-padding pt-0">
           <div className="max-w-7xl mx-auto">
             <SectionReveal>
-              <h2 className="font-display text-2xl font-bold text-foreground mb-8">
+              <h2 className="font-display text-2xl font-bold text-foreground mb-6">
                 Featured Projects
               </h2>
             </SectionReveal>
 
-            <StaggerContainer className="grid md:grid-cols-2 lg:grid-cols-3 gap-6" staggerDelay={0.1}>
-              {projects.map((project, index) => (
-                <StaggerItem key={project.id}>
-                  <ProjectCard
-                    title={project.title}
-                    description={project.description}
-                    tags={project.tags}
-                    link={project.link}
-                    index={index}
-                    onClick={() => setSelectedProject(project)}
-                  />
-                </StaggerItem>
-              ))}
-            </StaggerContainer>
+            {/* Category Filter */}
+            <CategoryFilter
+              categories={categories}
+              activeCategory={activeCategory}
+              onCategoryChange={setActiveCategory}
+            />
+
+            {/* Projects Grid with AnimatePresence for filtering */}
+            <motion.div layout className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+              <AnimatePresence mode="popLayout">
+                {filteredProjects.map((project, index) => (
+                  <motion.div
+                    key={project.id}
+                    layout
+                    initial={{ opacity: 0, scale: 0.9 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    exit={{ opacity: 0, scale: 0.9 }}
+                    transition={{ duration: 0.3, delay: index * 0.05 }}
+                  >
+                    <ProjectCard
+                      title={project.title}
+                      description={project.description}
+                      tags={project.tags}
+                      link={project.link}
+                      image={project.image}
+                      index={index}
+                      onClick={() => setSelectedProject(project)}
+                    />
+                  </motion.div>
+                ))}
+              </AnimatePresence>
+            </motion.div>
+
+            {/* Empty state */}
+            {filteredProjects.length === 0 && (
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                className="text-center py-12"
+              >
+                <p className="text-muted-foreground">No projects found in this category.</p>
+              </motion.div>
+            )}
           </div>
         </section>
 
@@ -200,10 +255,26 @@ const Projects = () => {
                   whileHover={{ scale: 1.1, rotate: 90 }}
                   whileTap={{ scale: 0.9 }}
                   onClick={() => setSelectedProject(null)}
-                  className="absolute top-4 right-4 p-2 text-muted-foreground hover:text-foreground transition-colors"
+                  className="absolute top-4 right-4 p-2 text-muted-foreground hover:text-foreground transition-colors z-10"
                 >
                   <X size={24} />
                 </motion.button>
+
+                {/* Modal Image */}
+                {selectedProject.image && (
+                  <motion.div
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    className="relative h-48 md:h-64 -mx-6 md:-mx-8 -mt-6 md:-mt-8 mb-6 overflow-hidden rounded-t-2xl"
+                  >
+                    <img
+                      src={selectedProject.image}
+                      alt={selectedProject.title}
+                      className="w-full h-full object-cover"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-card via-transparent to-transparent" />
+                  </motion.div>
+                )}
 
                 <motion.div 
                   initial={{ opacity: 0, y: 20 }}
