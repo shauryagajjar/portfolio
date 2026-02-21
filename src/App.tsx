@@ -1,3 +1,4 @@
+import { useState, useCallback } from "react";
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -9,6 +10,7 @@ import Footer from "@/components/layout/Footer";
 import ScrollProgress from "@/components/ui/ScrollProgress";
 import BackToTop from "@/components/ui/BackToTop";
 import { ThemeProvider } from "@/components/ui/ThemeProvider";
+import Preloader from "@/components/ui/Preloader";
 import Index from "./pages/Index";
 import About from "./pages/About";
 import Experience from "./pages/Experience";
@@ -19,7 +21,6 @@ import NotFound from "./pages/NotFound";
 import useSmoothScroll from "./hooks/useSmoothScroll";
 
 const queryClient = new QueryClient();
-
 const AnimatedRoutes = () => {
   const location = useLocation();
   useSmoothScroll();
@@ -39,26 +40,39 @@ const AnimatedRoutes = () => {
   );
 };
 
-const App = () => (
-  <QueryClientProvider client={queryClient}>
-    <ThemeProvider>
-      <TooltipProvider>
-        <Toaster />
-        <Sonner />
-        <BrowserRouter>
-          <ScrollProgress />
-          <BackToTop />
-          <div className="min-h-screen flex flex-col">
-            <Navbar />
-            <main className="flex-1">
-              <AnimatedRoutes />
-            </main>
-            <Footer />
-          </div>
-        </BrowserRouter>
-      </TooltipProvider>
-    </ThemeProvider>
-  </QueryClientProvider>
-);
+const App = () => {
+  const [loading, setLoading] = useState(true);
+  const handleComplete = useCallback(() => setLoading(false), []);
 
+  return (
+    <QueryClientProvider client={queryClient}>
+      <ThemeProvider>
+        <TooltipProvider>
+          <Toaster />
+          <Sonner />
+          <BrowserRouter>
+            <AnimatePresence mode="wait">
+              {loading ? (
+                <Preloader key="preloader" onComplete={handleComplete} />
+              ) : null}
+            </AnimatePresence>
+            {!loading && (
+              <>
+                <ScrollProgress />
+                <BackToTop />
+                <div className="min-h-screen flex flex-col">
+                  <Navbar />
+                  <main className="flex-1">
+                    <AnimatedRoutes />
+                  </main>
+                  <Footer />
+                </div>
+              </>
+            )}
+          </BrowserRouter>
+        </TooltipProvider>
+      </ThemeProvider>
+    </QueryClientProvider>
+  );
+};
 export default App;

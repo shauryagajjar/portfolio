@@ -28,11 +28,11 @@ const featuredProjects = [
     image: "https://images.unsplash.com/photo-1639762681485-074b7f938ba0?w=600&h=400&fit=crop",
   },
   {
-    title: "Managing Waste",
-    description: "Educational website focused on sustainability and responsible environmental practices.",
-    tags: ["School Project", "Environment", "Education"],
-    link: "https://managingwaste.vercel.app",
-    image: "https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?w=600&h=400&fit=crop",
+    title: "RoboFest 5.0",
+    description: "AI Autonomous Driving Robot built with Raspberry Pi using Python and OpenCV for real-time navigation.",
+    tags: ["Robotics", "AI", "Hardware"],
+    link: undefined as unknown as string,
+    image: "https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=600&h=400&fit=crop",
   },
 ];
 
