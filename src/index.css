@@ -40,18 +40,14 @@
     --radius: 0rem;
 
     /* Custom tokens */
-    --gradient-primary: linear-gradient(135deg, hsl(0 0% 0%) 0%, hsl(0 0% 40%) 100%);
-    --gradient-subtle: linear-gradient(180deg, hsl(0 0% 97%) 0%, hsl(0 0% 93%) 100%);
-    --gradient-card: linear-gradient(145deg, hsl(0 0% 98%) 0%, hsl(0 0% 94%) 100%);
-    --gradient-hero: radial-gradient(ellipse 80% 50% at 50% -20%, hsl(0 0% 0% / 0.08), transparent);
-    --gradient-mono: linear-gradient(135deg, hsl(0 0% 95%) 0%, hsl(0 0% 85%) 50%, hsl(0 0% 95%) 100%);
-    --gradient-mono-dark: linear-gradient(135deg, hsl(0 0% 8%) 0%, hsl(0 0% 20%) 50%, hsl(0 0% 8%) 100%);
-    --gradient-radial-mono: radial-gradient(circle at 30% 20%, hsl(0 0% 92%) 0%, hsl(0 0% 100%) 70%);
-    --gradient-mesh: radial-gradient(at 40% 20%, hsl(0 0% 90%) 0px, transparent 50%), radial-gradient(at 80% 0%, hsl(0 0% 85%) 0px, transparent 50%), radial-gradient(at 0% 50%, hsl(0 0% 95%) 0px, transparent 50%);
+    --gradient-primary: linear-gradient(135deg, hsl(217 91% 55%) 0%, hsl(187 71% 45%) 100%);
+    --gradient-subtle: linear-gradient(180deg, hsl(220 20% 96%) 0%, hsl(220 20% 94%) 100%);
+    --gradient-card: linear-gradient(145deg, hsl(220 20% 98%) 0%, hsl(220 20% 95%) 100%);
+    --gradient-hero: radial-gradient(ellipse 80% 50% at 50% -20%, hsl(217 91% 55% / 0.12), transparent);
 
-    --shadow-glow: 0 0 60px -15px hsl(0 0% 0% / 0.15);
-    --shadow-card: 0 4px 24px -4px hsl(0 0% 0% / 0.06);
-    --shadow-elevated: 0 8px 32px -8px hsl(0 0% 0% / 0.1);
+    --shadow-glow: 0 0 60px -15px hsl(217 91% 55% / 0.25);
+    --shadow-card: 0 4px 24px -4px hsl(222 47% 11% / 0.08);
+    --shadow-elevated: 0 8px 32px -8px hsl(222 47% 11% / 0.12);
 
     --transition-smooth: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
     --transition-bounce: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
@@ -179,7 +175,7 @@
   }
 
   .card-glass {
-    @apply bg-card/80 backdrop-blur-xl border border-border/20;
+    @apply bg-card/50 backdrop-blur-xl border border-border/50;
     box-shadow: var(--shadow-card);
   }
 
@@ -189,15 +185,6 @@
 
   .section-padding {
     @apply px-6 md:px-12 lg:px-24 py-20 md:py-32;
-  }
-
-  .gradient-mesh-bg {
-    background-image: var(--gradient-mesh);
-  }
-
-  .gradient-divider {
-    background: linear-gradient(90deg, transparent, hsl(var(--foreground) / 0.15), transparent);
-    height: 1px;
   }
 }
 
