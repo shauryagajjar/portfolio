@@ -41,26 +41,34 @@ const Index = () => {
     <PageTransition>
       {/* Hero Section */}
       <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
-        {/* Background effects */}
-        <div className="absolute inset-0 bg-hero-glow" />
+        {/* Monochrome gradient background */}
+        <div className="absolute inset-0">
+          <div className="absolute inset-0 bg-hero-glow" />
+          <div
+            className="absolute inset-0 opacity-30"
+            style={{
+              background: "radial-gradient(ellipse at 20% 50%, hsl(var(--foreground) / 0.06) 0%, transparent 60%), radial-gradient(ellipse at 80% 50%, hsl(var(--foreground) / 0.04) 0%, transparent 60%)",
+            }}
+          />
+        </div>
         <FloatingParticles count={40} />
         
         <GradientBlob 
-          className="top-1/4 left-1/4 opacity-30" 
-          color1="hsl(var(--primary) / 0.2)"
-          color2="hsl(var(--accent) / 0.1)"
+          className="top-1/4 left-1/4 opacity-20" 
+          color1="hsl(var(--foreground) / 0.08)"
+          color2="hsl(var(--foreground) / 0.03)"
           size="500px"
         />
         <GradientBlob 
-          className="bottom-1/4 right-1/4 opacity-20" 
-          color1="hsl(var(--accent) / 0.2)"
-          color2="hsl(var(--primary) / 0.1)"
+          className="bottom-1/4 right-1/4 opacity-15" 
+          color1="hsl(var(--foreground) / 0.06)"
+          color2="hsl(var(--foreground) / 0.02)"
           size="400px"
         />
         
         {/* Animated grid pattern */}
         <motion.div 
-          className="absolute inset-0 opacity-[0.03]" 
+          className="absolute inset-0 opacity-[0.02]" 
           style={{
             backgroundImage: `linear-gradient(hsl(var(--foreground)) 1px, transparent 1px),
                              linear-gradient(90deg, hsl(var(--foreground)) 1px, transparent 1px)`,
@@ -260,7 +268,10 @@ const Index = () => {
             <motion.div 
               whileHover={{ scale: 1.01 }}
               transition={{ duration: 0.3 }}
-              className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-primary/10 via-secondary to-accent/10 border border-border/50 p-8 md:p-12 text-center"
+              className="relative overflow-hidden rounded-3xl border border-border/30 p-8 md:p-12 text-center"
+              style={{
+                background: "linear-gradient(135deg, hsl(var(--foreground) / 0.03) 0%, hsl(var(--secondary)) 50%, hsl(var(--foreground) / 0.05) 100%)",
+              }}
             >
               <GradientBlob 
                 className="top-0 left-1/2 -translate-x-1/2 opacity-40" 

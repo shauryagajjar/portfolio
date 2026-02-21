@@ -4,7 +4,9 @@ import { Instagram, Linkedin, Mail } from "lucide-react";
 
 const Footer = () => {
   return (
-    <footer className="border-t border-border/50 bg-card/30 backdrop-blur-sm">
+    <footer className="relative border-t border-border/20 bg-card/50 backdrop-blur-sm overflow-hidden">
+      {/* Subtle gradient at top */}
+      <div className="absolute top-0 left-0 right-0 gradient-divider" />
       <div className="mx-auto max-w-7xl px-6 py-12">
         <div className="flex flex-col md:flex-row items-center justify-between gap-6">
           <motion.div
