@@ -64,7 +64,7 @@ This portfolio demonstrates my ability to:
 ## Running Locally
 
 ```bash
-git clone https://github.com/your-username/Portfolio.git
+git clone https://github.com/shauryagajjar/Portfolio.git
 cd Portfolio
 npm install
 npm run dev
